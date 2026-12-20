@@ -1,0 +1,8 @@
+# Your audit notes list your weak spots. They must never be saved in git.
+/my-audit/
+
+.DS_Store
+__pycache__/
+.env
+.env.*
+node_modules/

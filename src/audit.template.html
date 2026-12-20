@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{POLICY}}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>AI security audit for founders: offline page</title>
+<style>
+:root { --ink: #10182b; --soft: #4b5670; --line: #cfd6e4; --paper: #fff; --back: #f3f5fa; --blue: #1d4fd7; --blue-soft: #e8eeff; --red: #a3231b; --amber: #7a4a00; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 76px; }
+body { margin: 0; background: var(--back); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: break-word; }
+main, .top, .bar div { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+.top { padding-top: 36px; padding-bottom: 4px; }
+h1 { font-size: clamp(1.75rem, 5vw, 2.4rem); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 12px; text-wrap: balance; }
+h2 { font-size: 1.5rem; line-height: 1.25; margin: 44px 0 8px; text-wrap: balance; }
+h3 { font-size: 1.15rem; margin: 30px 0 10px; }
+p { margin: 0 0 12px; max-width: 68ch; }
+a { color: var(--blue); }
+.soft { color: var(--soft); }
+.bar { position: sticky; top: 0; z-index: 1; background: var(--ink); color: #fff; margin-top: 20px; }
+.bar div { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; }
+.bar p { margin: 0; }
+.bar a { color: #fff; font-weight: 650; padding: 12px 0; white-space: nowrap; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; font-weight: 650; }
+.types { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; margin-top: 14px; }
+.types label { display: flex; gap: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px; cursor: pointer; }
+.types span span { display: block; color: var(--soft); font-size: .94rem; font-weight: 400; }
+.types label > span { font-weight: 650; }
+input { accent-color: var(--blue); width: 20px; height: 20px; margin: 2px 0 0; flex: none; }
+.question { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin: 12px 0; }
+.question legend { float: left; width: 100%; font-size: 1.06rem; line-height: 1.4; margin-bottom: 6px; }
+.question legend + * { clear: both; }
+.answers { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }
+.answers label { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; min-height: 44px; cursor: pointer; }
+.answers input { margin: 0; }
+label:has(input:checked) { border-color: var(--blue); background: var(--blue-soft); }
+input:focus-visible, a:focus-visible, summary:focus-visible, button:focus-visible, h2:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.bar a:focus-visible { outline-color: #fff; }
+summary { cursor: pointer; color: var(--blue); font-weight: 600; padding: 9px 0; }
+details ul, .item ul, .item ol { margin: 4px 0 12px; padding-left: 22px; }
+li { margin-bottom: 6px; }
+button { font: inherit; font-weight: 650; color: #fff; background: var(--blue); border: 0; border-radius: 8px; padding: 12px 20px; min-height: 48px; cursor: pointer; }
+button:hover { background: #163fae; }
+.list { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 24px; margin: 20px 0 56px; }
+.list h2 { margin-top: 0; }
+.list h3 { border-top: 2px solid var(--ink); padding-top: 14px; }
+.item { display: grid; grid-template-columns: 22px 1fr; gap: 0 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.box { width: 20px; height: 20px; border: 2px solid var(--ink); border-radius: 3px; margin-top: 3px; }
+.item h4 { margin: 0 0 2px; font-size: 1.04rem; }
+.item p { margin-bottom: 6px; }
+.said { font-size: .94rem; font-weight: 650; }
+.no { color: var(--red); }
+.unsure { color: var(--amber); }
+.small { font-size: .95rem; }
+.plain { padding-left: 20px; }
+@media (max-width: 480px) { .list { padding: 18px 16px; } .question { padding: 16px; } .answers label { flex: 1 1 42%; } }
+@media print {
+  body { background: #fff; font-size: 11pt; line-height: 1.4; }
+  .top, .bar, .ask, .noprint { display: none !important; }
+  main { max-width: none; padding: 0; }
+  .list { border: 0; padding: 0; margin: 0; }
+  .item li, .item p, .plain li { break-inside: avoid; }
+  h3, h4, h3 + p, .said { break-after: avoid; }
+  .item { display: block; position: relative; padding-left: 34px; }
+  .box { position: absolute; left: 0; }
+  a { color: inherit; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>AI security audit for founders</h1>
+  <p>Say what you run, answer in plain words, and print a list of what to fix first. You don't need to be technical.</p>
+  <p><strong>Nothing you answer leaves this page.</strong> Nothing is saved either, so your answers are gone when you close or reload it. Print your list before you leave.</p>
+  <p class="soft">Never type passwords, keys or customer data anywhere in an audit. This page only has buttons. It can't look at your accounts, so it only knows what you tell it.</p>
+  <noscript><p><strong>This page needs JavaScript, which is off in your browser. Use CHECKLIST.md instead. It has the same questions.</strong></p></noscript>
+</header>
+<nav class="bar" aria-label="Progress"><div><p id="progress"></p><a href="#list-title">See my list</a></div></nav>
+<main>
+  <form class="ask" id="form" autocomplete="off">
+    <h2>1. What do you run?</h2>
+    <fieldset><legend>Pick all that fit.</legend><div class="types" id="types"></div></fieldset>
+    <h2>2. Your answers</h2>
+    <p>Pick "yes" only if you could show the proof today. "Not sure" is a good answer. It goes on your list as something to find out.</p>
+    <div id="questions"></div>
+  </form>
+  <section class="list" id="list" aria-labelledby="list-title"></section>
+</main>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("data").textContent);
+const ANSWERS = [["yes", "Yes"], ["no", "No"], ["unsure", "Not sure"], ["na", "Doesn't apply"]];
+const picked = new Set(), answers = new Map();
+
+// Text is always added as text, never as HTML.
+function el(tag, props, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props || {})) node.setAttribute(key, value);
+  node.append(...children.filter((child) => child !== null));
+  return node;
+}
+const items = (tag, texts) => el(tag, null, ...texts.map((text) => el("li", null, text)));
+const asked = () => data.questions.filter((q) => q.applies.some((type) => picked.has(type)));
+const ranked = (list) => [...list].sort((a, b) => a.rank - b.rank);
+const notes = (q) => Object.entries(q.byType || {}).filter(([type]) => picked.has(type)).map(([type, text]) => data.types[type].name + ": " + text);
+
+function links(q) {
+  const line = el("p", { class: "small" }, "Official help: ");
+  q.sources.forEach((source, i) => line.append(i ? ", " : "", el("a", { href: source.url, target: "_blank", rel: "noopener noreferrer" }, source.title)));
+  return line;
+}
+
+function showTypes() {
+  for (const [id, type] of Object.entries(data.types)) {
+    const input = el("input", { type: "checkbox", value: id });
+    input.addEventListener("change", () => { input.checked ? picked.add(id) : picked.delete(id); showQuestions(); showList(); });
+    document.getElementById("types").append(el("label", null, input, el("span", null, type.name, el("span", null, type.note))));
+  }
+}
+
+function question(q) {
+  const choices = el("div", { class: "answers" });
+  for (const [value, text] of ANSWERS) {
+    const input = el("input", { type: "radio", name: q.id, value });
+    input.checked = answers.get(q.id) === value;
+    input.addEventListener("change", () => { answers.set(q.id, value); showList(); });
+    choices.append(el("label", null, input, text));
+  }
+  return el("fieldset", { class: "question" }, el("legend", null, q.question), el("p", { class: "soft" }, q.why), choices,
+    el("details", null, el("summary", null, "How to check"), items("ul", [...q.check, ...notes(q)]),
+      el("p", null, el("strong", null, "Good proof: "), q.proof), links(q)));
+}
+
+function showQuestions() {
+  const place = document.getElementById("questions");
+  place.replaceChildren();
+  if (!picked.size) place.append(el("p", { class: "soft" }, "Pick what you run first. The questions appear here."));
+  for (const area of data.areas) {
+    const list = asked().filter((q) => q.area === area.id);
+    if (list.length) place.append(el("h3", null, area.name), ...list.map(question));
+  }
+}
+
+function openItem(q, answer) {
+  const unsure = answer === "unsure";
+  const body = el("div", null, el("h4", null, q.action),
+    el("p", { class: "said " + answer }, unsure ? "You said: not sure. Find out first." : "You said: no."));
+  const check = unsure || q.checkFirst; // for "have you checked..." questions, a no also starts with the check
+  if (check) body.append(el("p", null, "How to check:"), items("ul", [...q.check, ...notes(q)]), el("p", null, "If something is wrong or missing:"));
+  body.append(items("ol", q.fix));
+  if (!check && notes(q).length) body.append(items("ul", notes(q)));
+  if (q.careful) body.append(el("p", null, el("strong", null, "Take care: "), q.careful));
+  body.append(el("p", null, el("strong", null, "Done when you have: "), q.proof), links(q));
+  return el("div", { class: "item" }, el("span", { class: "box", "aria-hidden": "true" }), body);
+}
+
+function plainList(place, title, note, list, text) {
+  if (!list.length) return;
+  const ul = items("ul", ranked(list).map(text));
+  ul.className = "plain";
+  place.append(el("h3", null, title + " (" + list.length + ")"), el("p", null, note), ul);
+}
+
+function showList() {
+  const list = asked(), said = (value) => list.filter((q) => answers.get(q.id) === value);
+  const open = [...said("no"), ...said("unsure")], blank = list.filter((q) => !answers.has(q.id));
+  const place = document.getElementById("list");
+  document.getElementById("progress").textContent = picked.size ? (list.length - blank.length) + " of " + list.length + " answered" : "Start with step 1";
+  place.replaceChildren(el("h2", { id: "list-title", tabindex: "-1" }, "Your fix-first list"));
+  if (!picked.size) { place.append(el("p", null, "Your list is empty because you haven't picked what you run.")); return; }
+  place.append(el("p", { class: "soft" }, new Date().toLocaleDateString("en", { dateStyle: "long" }) + ". For: " +
+    [...picked].map((type) => data.types[type].name.toLowerCase()).join(", ") + "."));
+  place.append(el("p", null, "Start at the top and finish one thing before the next. If you think someone is in your accounts right now, stop and follow \"Being attacked right now?\" in the guide."));
+  const button = el("button", { type: "button", class: "noprint" }, "Print or save as PDF");
+  button.addEventListener("click", () => window.print());
+  place.append(button);
+  if (!open.length) place.append(el("p", null, el("strong", null, "You haven't marked anything as no or not sure. "), "That isn't proof that you're secure. Check the proof for each yes below."));
+  for (const [id, priority] of Object.entries(data.priorities)) {
+    const group = ranked(open.filter((q) => q.priority === id));
+    if (group.length) place.append(el("h3", null, priority.name + " (" + group.length + ")"), el("p", { class: "soft" }, priority.note), ...group.map((q) => openItem(q, answers.get(q.id))));
+  }
+  const when = (q) => q.question + " (" + data.priorities[q.priority].name + ")";
+  plainList(place, "Not answered yet", "Treat these as open. No answer is not a yes.", blank, when);
+  plainList(place, "You said it doesn't apply", "Ask someone else if they agree. If your business changes, look again.", said("na"), when);
+  plainList(place, "You said yes", "Nobody has checked these. Collect the proof, and look again in three months.", said("yes"), (q) => q.question + " Proof: " + q.proof);
+  plainList(place, "Not asked, because of what you picked", "These are for other kinds of business.", data.questions.filter((q) => !list.includes(q)), (q) => q.question);
+  place.append(el("p", { class: "small soft" }, "This list only shows what you told it. It isn't a test of your systems and doesn't prove that you're secure. General information, not legal advice. Questions last checked " + data.checked + "."));
+}
+
+showTypes();
+showQuestions();
+showList();
+</script>
+</body>
+</html>
