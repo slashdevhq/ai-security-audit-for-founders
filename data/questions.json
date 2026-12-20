@@ -1,35 +1,151 @@
 {
   "checked": "December 20, 2026",
   "types": {
-    "store": {"name": "An online store", "short": "Store", "note": "on a store builder, such as Shopify"},
-    "website": {"name": "A website", "short": "Website", "note": "on a website builder or WordPress, for marketing, content or bookings"},
-    "nocode": {"name": "A no-code app", "short": "No-code", "note": "an app, portal or automation made without writing code yourself"},
-    "custom": {"name": "Custom code", "short": "Custom code", "note": "written by a developer, an agency or an AI coding tool"}
+    "store": {
+      "name": "An online store",
+      "short": "Store",
+      "note": "on a store builder, such as Shopify"
+    },
+    "website": {
+      "name": "A website",
+      "short": "Website",
+      "note": "on a website builder or WordPress, for marketing, content or bookings"
+    },
+    "nocode": {
+      "name": "A no-code app",
+      "short": "No-code",
+      "note": "an app, portal or automation made without writing code yourself"
+    },
+    "custom": {
+      "name": "Custom code",
+      "short": "Custom code",
+      "note": "written by a developer, an agency or an AI coding tool"
+    }
   },
   "priorities": {
-    "today": {"name": "Do today", "note": "One mistake here can cost you money, customer data or your accounts."},
-    "week": {"name": "Do this week", "note": "Closes the next easiest ways in."},
-    "month": {"name": "Do this month", "note": "Makes a bad day smaller."}
+    "today": {
+      "name": "Do today",
+      "note": "One mistake here can cost you money, customer data or your accounts."
+    },
+    "week": {
+      "name": "Do this week",
+      "note": "Closes the next easiest ways in."
+    },
+    "month": {
+      "name": "Do this month",
+      "note": "Makes a bad day smaller."
+    }
   },
   "areas": [
-    {"id": "passwords", "name": "Passwords", "first": true},
-    {"id": "twofa", "name": "2FA", "first": true},
-    {"id": "email", "name": "Email and payments", "first": true},
-    {"id": "computers", "name": "Computers and phones", "first": true},
-    {"id": "secrets", "name": "Secrets", "first": true},
-    {"id": "access", "name": "Who can get in", "first": false},
-    {"id": "apps", "name": "Connected apps and keys", "first": false},
-    {"id": "pages", "name": "Outside code on your pages", "first": false},
-    {"id": "spoofing", "name": "Fake emails sent in your name", "first": false},
-    {"id": "code", "name": "Apps, code and automations", "first": false},
-    {"id": "team", "name": "People joining and leaving", "first": false},
-    {"id": "backups", "name": "Backups", "first": false},
-    {"id": "badday", "name": "A bad day", "first": false}
+    {
+      "id": "passwords",
+      "name": "Passwords",
+      "first": true
+    },
+    {
+      "id": "twofa",
+      "name": "2FA",
+      "first": true
+    },
+    {
+      "id": "email",
+      "name": "Email and payments",
+      "first": true
+    },
+    {
+      "id": "computers",
+      "name": "Computers and phones",
+      "first": true
+    },
+    {
+      "id": "secrets",
+      "name": "Secrets",
+      "first": true
+    },
+    {
+      "id": "access",
+      "name": "Who can get in",
+      "first": false
+    },
+    {
+      "id": "apps",
+      "name": "Connected apps and keys",
+      "first": false
+    },
+    {
+      "id": "pages",
+      "name": "Outside code on your pages",
+      "first": false
+    },
+    {
+      "id": "spoofing",
+      "name": "Fake emails sent in your name",
+      "first": false
+    },
+    {
+      "id": "code",
+      "name": "Apps, code and automations",
+      "first": false
+    },
+    {
+      "id": "team",
+      "name": "People joining and leaving",
+      "first": false
+    },
+    {
+      "id": "backups",
+      "name": "Backups",
+      "first": false
+    },
+    {
+      "id": "badday",
+      "name": "A bad day",
+      "first": false
+    }
+  ],
+  "firstHour": [
+    {
+      "title": "Money sent?",
+      "text": "Call the bank now, on the number from your card or statement. Ask for a recall or reversal."
+    },
+    {
+      "title": "A computer acting strangely?",
+      "text": "Take it off the internet and leave it on. Don't sign in to anything from it."
+    },
+    {
+      "title": "Take back email first.",
+      "text": "Change the password and sign out other devices. Remove devices, sign-in methods, app passwords, forwarding, rules and connected apps you don't know. Take a screenshot of each before you remove it."
+    },
+    {
+      "title": "Then domain, bank and store.",
+      "text": "Type the address yourself. Change the password, remove unknown users and passkeys, check payout details, and contact the platform's support."
+    },
+    {
+      "title": "Key or password leaked?",
+      "text": "If someone is using it, switch it off now, even if something stops working. If not: make a new one, put it in place, test, then switch the old one off."
+    },
+    {
+      "title": "Write down",
+      "text": "what you saw, when, and what you did. Don't delete or reinstall anything yet."
+    },
+    {
+      "title": "Call the insurer and a lawyer",
+      "text": "before you write to customers. You may have to tell people by a deadline."
+    }
   ],
   "questions": [
     {
-      "id": "password-manager", "area": "passwords", "priority": "today", "rank": 6,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "password-manager",
+      "ask": 1,
+      "area": "passwords",
+      "priority": "today",
+      "rank": 6,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Put everyone on a password manager",
       "question": "Does everyone who works in the business use a password manager, with a different password for every account?",
       "why": "When one website leaks its passwords, thieves try the same ones everywhere else. If a password is reused, one leak opens several of your accounts.",
@@ -44,16 +160,35 @@
         "Move the important accounts first: email, domain, bank, store and code. Give each a new password made by the tool.",
         "Change passwords when they may have leaked, not on a calendar. NIST says websites must not force regular changes without a reason."
       ],
-      "careful": "If you lose the main password and the recovery method, you may lose everything inside. Test the recovery method before you move the important accounts.",
+      "careful": "If you lose the main password and the recovery method, you may lose everything inside. Test the recovery method before you move the important accounts. Changing an email password can also stop a form, store or printer that sends mail with it. Google cancels its app passwords when you change the main one. List those first.",
       "proof": "The member list of your password manager matches your list of people. Don't save screenshots that show passwords.",
       "sources": [
-        {"title": "CISA: Use strong passwords", "url": "https://www.cisa.gov/secure-our-world/use-strong-passwords"},
-        {"title": "NIST SP 800-63B", "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"}
+        {
+          "title": "CISA: Use strong passwords",
+          "url": "https://www.cisa.gov/secure-our-world/use-strong-passwords"
+        },
+        {
+          "title": "NIST SP 800-63B",
+          "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+        },
+        {
+          "title": "Google: app passwords",
+          "url": "https://support.google.com/accounts/answer/185833"
+        }
       ]
     },
     {
-      "id": "shared-logins", "area": "passwords", "priority": "week", "rank": 20,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "shared-logins",
+      "ask": 2,
+      "area": "passwords",
+      "priority": "week",
+      "rank": 21,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Give each person their own login",
       "question": "Does each person have their own login, with nothing shared by chat, email or spreadsheet?",
       "why": "With a shared login you can't tell who did what, and you can't remove one person without changing it for everyone.",
@@ -69,12 +204,24 @@
       "careful": null,
       "proof": "The users page of each main account shows one person per login.",
       "sources": [
-        {"title": "Shopify: account security best practices", "url": "https://help.shopify.com/en/manual/privacy-and-security/account-security/account-security-best-practices"}
+        {
+          "title": "Shopify: account security best practices",
+          "url": "https://help.shopify.com/en/manual/privacy-and-security/account-security/account-security-best-practices"
+        }
       ]
     },
     {
-      "id": "twofa-on", "area": "twofa", "priority": "today", "rank": 3,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "twofa-on",
+      "ask": 3,
+      "area": "twofa",
+      "priority": "today",
+      "rank": 3,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Turn on 2FA everywhere that matters",
       "question": "Is 2FA on, for every person, on your email, domain, money, store, website and code accounts?",
       "why": "2FA asks for a second proof after the password, such as a tap on a phone. A stolen password alone is then not enough.",
@@ -85,24 +232,49 @@
       "fix": [
         "Set up your own account first. Save the recovery codes and add a second way to sign in before you do anything else.",
         "Have each person do the same.",
+        "Before you make it required, list everything that sends or reads email with a mailbox password: store apps, website forms, invoicing tools, scanners and printers. Move each one to a newer sign-in or a separate sending service, and send a test.",
         "Only then make it required for everyone, if the service has that setting.",
-        "Google Workspace: Security, Authentication, 2-step verification. Check who has enrolled before you pick an enforcement date.",
-        "Microsoft 365: Microsoft Entra admin center, Identity, Overview, Properties, Security defaults.",
-        "Shopify: each person turns it on for their own account. Only Shopify Plus stores can require it for everyone."
+        "Google Workspace: Security, Authentication, 2-step verification. Check who has enrolled before you pick a date. If you choose a method that leaves out text messages and calls, people who still use those are locked out on that date.",
+        "Microsoft 365: Microsoft Entra admin center, Entra ID, Overview, Properties, Manage security defaults. If the page says Conditional Access is in use, stop and ask your IT person.",
+        "Shopify: each person turns it on for their own account. Only Shopify Plus stores can require it for everyone. Then nobody can log in until they've set it up, so warn people first."
       ],
-      "careful": "Making 2FA required before everyone has set it up can lock people out, including you. Do it when an admin is at their desk to help.",
+      "careful": "Making 2FA required too early can lock people out, including you. Do it when an admin is at their desk to help. Microsoft's security defaults also block older mail sign-ins (IMAP, POP3 and SMTP), so a store, form, invoicing tool or printer that sends with a mailbox password stops. List and move each of those first. Never remove Conditional Access policies to follow this step.",
       "proof": "A dated list of accounts and people showing it's on. Never save the codes as proof.",
       "sources": [
-        {"title": "CISA: Turn on MFA", "url": "https://www.cisa.gov/secure-our-world/turn-mfa"},
-        {"title": "Google Workspace: deploy 2-step verification", "url": "https://knowledge.workspace.google.com/admin/security/deploy-2-step-verification"},
-        {"title": "Microsoft 365: set up multifactor authentication", "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/security-and-compliance/set-up-multi-factor-authentication"},
-        {"title": "Shopify: two-step authentication", "url": "https://help.shopify.com/en/manual/your-account/account-security/two-step-authentication"},
-        {"title": "Shopify Plus: requiring secure sign-in", "url": "https://help.shopify.com/en/manual/your-account/users/security/advanced-security-features/requiring-secure-sign-in"}
+        {
+          "title": "CISA: Turn on MFA",
+          "url": "https://www.cisa.gov/secure-our-world/turn-mfa"
+        },
+        {
+          "title": "Google Workspace: deploy 2-step verification",
+          "url": "https://knowledge.workspace.google.com/admin/security/deploy-2-step-verification"
+        },
+        {
+          "title": "Microsoft: security defaults",
+          "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults"
+        },
+        {
+          "title": "Shopify: two-step authentication",
+          "url": "https://help.shopify.com/en/manual/your-account/account-security/two-step-authentication"
+        },
+        {
+          "title": "Shopify Plus: requiring secure sign-in",
+          "url": "https://help.shopify.com/en/manual/your-account/users/security/advanced-security-features/requiring-secure-sign-in"
+        }
       ]
     },
     {
-      "id": "twofa-recovery", "area": "twofa", "priority": "today", "rank": 4,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "twofa-recovery",
+      "ask": 4,
+      "area": "twofa",
+      "priority": "today",
+      "rank": 4,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Save your recovery codes and a second way in",
       "question": "If you lost your phone today, could you still get into your main accounts?",
       "why": "Without recovery codes, 2FA can lock out the owner as well as the thief.",
@@ -121,14 +293,32 @@
       "careful": "Making new codes cancels the old ones at Google and GitHub. Replace the saved copy at the same time.",
       "proof": "You've signed in once with the spare method, and a note says where the codes are. The note doesn't contain the codes.",
       "sources": [
-        {"title": "Google: backup codes", "url": "https://support.google.com/accounts/answer/1187538"},
-        {"title": "Shopify: recovery codes", "url": "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/recovery-codes"},
-        {"title": "GitHub: 2FA recovery methods", "url": "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication-recovery-methods"}
+        {
+          "title": "Google: backup codes",
+          "url": "https://support.google.com/accounts/answer/1187538"
+        },
+        {
+          "title": "Shopify: recovery codes",
+          "url": "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/recovery-codes"
+        },
+        {
+          "title": "GitHub: 2FA recovery methods",
+          "url": "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication-recovery-methods"
+        }
       ]
     },
     {
-      "id": "twofa-strong", "area": "twofa", "priority": "week", "rank": 15,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "twofa-strong",
+      "ask": 5,
+      "area": "twofa",
+      "priority": "week",
+      "rank": 16,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Move key accounts to passkeys or security keys",
       "question": "Do your most important accounts use a passkey or security key instead of text message codes?",
       "why": "A fake login page can trick you into typing a code. A passkey or security key only works on the real site. Text messages can also be redirected to a thief's phone.",
@@ -144,13 +334,29 @@
       "careful": "Never remove your old method before the new one works on two devices.",
       "proof": "The security page of each account shows two strong methods.",
       "sources": [
-        {"title": "NIST SP 800-63B", "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"},
-        {"title": "Shopify: passkeys", "url": "https://help.shopify.com/en/manual/your-account/logging-in/passkeys"}
+        {
+          "title": "NIST SP 800-63B",
+          "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+        },
+        {
+          "title": "Shopify: passkeys",
+          "url": "https://help.shopify.com/en/manual/your-account/logging-in/passkeys"
+        }
       ]
     },
     {
-      "id": "mailbox-rules", "checkFirst": true, "area": "email", "priority": "today", "rank": 2,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "mailbox-rules",
+      "ask": 6,
+      "checkFirst": true,
+      "area": "email",
+      "priority": "today",
+      "rank": 2,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Check every mailbox for rules and apps you don't know",
       "question": "Have you checked every mailbox for forwarding, rules and connected apps you don't recognize?",
       "why": "Someone who gets into a mailbox can set up a hidden copy of your mail, or a rule that hides warnings from you. It can keep working after you change the password.",
@@ -162,24 +368,51 @@
       ],
       "fix": [
         "Take a screenshot first. It's evidence.",
-        "If you didn't make the rule, treat the mailbox as broken into. Follow 'Being attacked right now?' in the README.",
+        "If you didn't make the rule, treat the mailbox as broken into. Follow 'Being attacked right now?' in the README or at the top of audit.html.",
         "Remove the rule, forwarding address or app.",
         "In Microsoft 365, ask your admin to check for hidden rules and to set outside forwarding to Off. Microsoft says the default setting can behave differently from one organization to another."
       ],
       "careful": "Some forwarding is there on purpose, such as invoices sent to your accountant. Ask before you switch it off for everyone.",
       "proof": "A dated note for each mailbox: who checked, and what was there.",
       "sources": [
-        {"title": "Gmail: forwarding", "url": "https://support.google.com/mail/answer/10957"},
-        {"title": "Gmail: filters", "url": "https://support.google.com/mail/answer/6579?hl=en"},
-        {"title": "Google: linked apps", "url": "https://support.google.com/accounts/answer/13533235?hl=en"},
-        {"title": "Outlook: rules", "url": "https://support.microsoft.com/en-us/office/manage-email-messages-by-using-rules-in-outlook-c24f5dea-9465-4df4-ad17-a50704d66c59"},
-        {"title": "Microsoft 365: respond to a compromised account", "url": "https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account"},
-        {"title": "Microsoft 365: external forwarding", "url": "https://learn.microsoft.com/en-us/defender-office-365/outbound-spam-policies-external-email-forwarding"}
+        {
+          "title": "Gmail: forwarding",
+          "url": "https://support.google.com/mail/answer/10957"
+        },
+        {
+          "title": "Gmail: filters",
+          "url": "https://support.google.com/mail/answer/6579?hl=en"
+        },
+        {
+          "title": "Google: linked apps",
+          "url": "https://support.google.com/accounts/answer/13533235?hl=en"
+        },
+        {
+          "title": "Outlook: rules",
+          "url": "https://support.microsoft.com/en-us/office/manage-email-messages-by-using-rules-in-outlook-c24f5dea-9465-4df4-ad17-a50704d66c59"
+        },
+        {
+          "title": "Microsoft 365: respond to a compromised account",
+          "url": "https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account"
+        },
+        {
+          "title": "Microsoft 365: external forwarding",
+          "url": "https://learn.microsoft.com/en-us/defender-office-365/outbound-spam-policies-external-email-forwarding"
+        }
       ]
     },
     {
-      "id": "call-back", "area": "email", "priority": "today", "rank": 5,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "call-back",
+      "ask": 7,
+      "area": "email",
+      "priority": "today",
+      "rank": 5,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Call a known number before changing bank details",
       "question": "Does everyone call a known phone number before paying a new account or changing bank details?",
       "why": "Thieves send invoices and 'our bank details have changed' emails that look right, sometimes from a real mailbox they broke into.",
@@ -196,12 +429,24 @@
       "careful": null,
       "proof": "The written rule, and a note of who you called for the last change.",
       "sources": [
-        {"title": "FBI IC3: business email compromise", "url": "https://www.ic3.gov/CrimeInfo/BEC"}
+        {
+          "title": "FBI IC3: business email compromise",
+          "url": "https://www.ic3.gov/CrimeInfo/BEC"
+        }
       ]
     },
     {
-      "id": "phishing-settings", "area": "email", "priority": "week", "rank": 16,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "phishing-settings",
+      "ask": 8,
+      "area": "email",
+      "priority": "week",
+      "rank": 17,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Turn on phishing protection and name who gets reports",
       "question": "Are your email service's phishing and spoofing protections on, and does everyone know how to report a bad email?",
       "why": "Phishing is a fake message that tries to get a password, a payment or a click. Your email service can catch some of it, but only if the protections are on.",
@@ -218,12 +463,24 @@
       "careful": "Strict filters also catch real mail. Check the spam or quarantine folder every day for the first week.",
       "proof": "A dated screenshot of the settings, and the name of the person who gets reports.",
       "sources": [
-        {"title": "Microsoft 365: anti-phishing policies", "url": "https://learn.microsoft.com/en-us/defender-office-365/anti-phishing-policies-about"}
+        {
+          "title": "Microsoft 365: anti-phishing policies",
+          "url": "https://learn.microsoft.com/en-us/defender-office-365/anti-phishing-policies-about"
+        }
       ]
     },
     {
-      "id": "updates", "area": "computers", "priority": "today", "rank": 11,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "updates",
+      "ask": 9,
+      "area": "computers",
+      "priority": "today",
+      "rank": 11,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Turn on automatic updates",
       "question": "Do all computers and phones used for work install updates by themselves?",
       "why": "Updates fix known holes. Once a fix is public, attackers know what to look for on machines that don't have it.",
@@ -239,12 +496,24 @@
       "careful": "Back up before a big system upgrade, and check that your main work apps support it.",
       "proof": "A list of devices with the owner, the system version and the date you checked.",
       "sources": [
-        {"title": "CISA: Update software", "url": "https://www.cisa.gov/secure-our-world/update-software"}
+        {
+          "title": "CISA: Update software",
+          "url": "https://www.cisa.gov/secure-our-world/update-software"
+        }
       ]
     },
     {
-      "id": "encryption-lock", "area": "computers", "priority": "week", "rank": 17,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "encryption-lock",
+      "ask": 10,
+      "area": "computers",
+      "priority": "week",
+      "rank": 18,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Encrypt computers and make them lock",
       "question": "Are work computers encrypted, and do they lock by themselves after a few minutes?",
       "why": "Without encryption, someone with a stolen laptop can read the files on it without your password.",
@@ -261,13 +530,29 @@
       "careful": "Apple warns that if you forget both your login password and your recovery key, your files are lost forever. Save the key first.",
       "proof": "A dated screenshot that says encryption is on, for each computer. Don't include the recovery key.",
       "sources": [
-        {"title": "Apple: FileVault", "url": "https://support.apple.com/guide/mac-help/protect-data-on-your-mac-with-filevault-mh11785/mac"},
-        {"title": "Microsoft: device encryption", "url": "https://support.microsoft.com/en-us/windows/device-encryption-in-windows-cf7e2b6f-3e70-4882-9532-18633605b7df"}
+        {
+          "title": "Apple: FileVault",
+          "url": "https://support.apple.com/guide/mac-help/protect-data-on-your-mac-with-filevault-mh11785/mac"
+        },
+        {
+          "title": "Microsoft: device encryption",
+          "url": "https://support.microsoft.com/en-us/windows/device-encryption-in-windows-cf7e2b6f-3e70-4882-9532-18633605b7df"
+        }
       ]
     },
     {
-      "id": "extensions", "checkFirst": true, "area": "computers", "priority": "week", "rank": 18,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "extensions",
+      "ask": 11,
+      "checkFirst": true,
+      "area": "computers",
+      "priority": "week",
+      "rank": 19,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Cut down browser extensions",
       "question": "Do you know every browser extension on your work computers, and have you removed the ones you don't need?",
       "why": "Many extensions can read and change every page you open, including your email, bank and store admin. An extension can also be sold to a new owner.",
@@ -283,12 +568,24 @@
       "careful": "Make sure your password manager is synced or backed up before you remove its extension.",
       "proof": "A short list of allowed extensions, with the date each person checked.",
       "sources": [
-        {"title": "Chrome: manage extensions", "url": "https://support.google.com/chrome_webstore/answer/2664769?hl=en"}
+        {
+          "title": "Chrome: manage extensions",
+          "url": "https://support.google.com/chrome_webstore/answer/2664769?hl=en"
+        }
       ]
     },
     {
-      "id": "paste-commands", "area": "computers", "priority": "today", "rank": 10,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "paste-commands",
+      "ask": 12,
+      "area": "computers",
+      "priority": "today",
+      "rank": 10,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Tell everyone: never paste a command from a website",
       "question": "Does everyone know never to paste a command from a website, pop-up or 'prove you're human' page into their computer?",
       "why": "Fake error messages and fake human checks tell people to paste a command. The person installs the malware themselves, so fewer warnings appear.",
@@ -302,43 +599,34 @@
       "careful": "Developers do paste commands as part of their work. They should use the tool's official page and read the command first.",
       "proof": "The message you sent and the date.",
       "sources": [
-        {"title": "Microsoft: fake human checks on Windows", "url": "https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=Behavior%3AWin32%2FClickFix&ThreatID=2147937103"},
-        {"title": "Microsoft: the same trick on a Mac", "url": "https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide/"}
+        {
+          "title": "Microsoft: fake human checks on Windows",
+          "url": "https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=Behavior%3AWin32%2FClickFix&ThreatID=2147937103"
+        },
+        {
+          "title": "Microsoft: the same trick on a Mac",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide/"
+        }
       ]
     },
     {
-      "id": "replace-leaked", "checkFirst": true, "area": "secrets", "priority": "today", "rank": 1,
-      "applies": ["store", "website", "nocode", "custom"],
-      "action": "Replace every password or key that was exposed",
-      "question": "Has every password or key that was ever exposed been replaced?",
-      "why": "Deleting a message, a file or a line of code doesn't take back a secret that someone may have copied. Only replacing it does.",
-      "check": [
-        "Think about passwords or keys sent by email or chat, shown on a shared screen, pasted into an AI tool, saved in code or known by someone who left.",
-        "For each one, look for the date it was last replaced. If you can't tell, the answer is 'not sure'."
+      "id": "find-secrets",
+      "ask": 13,
+      "checkFirst": true,
+      "area": "secrets",
+      "priority": "today",
+      "rank": 9,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
       ],
-      "fix": [
-        "If you see charges, emails or changes you didn't make, switch the old key off now, even if that breaks something for an hour.",
-        "If not, replace it today in this order: find everywhere it's used, make the new key, put it in each place, test a real task, then switch the old key off.",
-        "Some services let both keys work for a while. Stripe allows up to 7 days. Choose the shortest time you need.",
-        "Check that service's logs and bills since the day it leaked.",
-        "If it was saved in code, replacing it matters more than cleaning the history. GitHub says the same."
-      ],
-      "careful": "Switching a key off before the new one is in place can stop payments, emails or orders.",
-      "proof": "A list with the name of each key, the date it was replaced and the date the old one was switched off. Never the key itself.",
-      "sources": [
-        {"title": "Stripe: rotate a key safely", "url": "https://docs.stripe.com/keys"},
-        {"title": "Stripe: exposed keys", "url": "https://docs.stripe.com/keys-best-practices"},
-        {"title": "GitHub: removing sensitive data", "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"}
-      ]
-    },
-    {
-      "id": "find-secrets", "checkFirst": true, "area": "secrets", "priority": "today", "rank": 9,
-      "applies": ["store", "website", "nocode", "custom"],
       "action": "Search your files and chats for passwords and keys",
       "question": "Have you searched your files, shared documents, chats and code for passwords and keys?",
       "why": "People paste passwords into notes 'just for now'. Anyone who gets into that folder or chat gets those accounts too.",
       "check": [
-        "Run scan.py on one project or export folder at a time. It can't read Word, PDF, spreadsheets, images or online documents.",
+        "Run scan.py on one project or export folder at a time. It misses some secrets, and it can't read Word, PDF, spreadsheets, images or online documents.",
         "In your shared drive and chat app, search for: password, login, api key, secret, token.",
         "Look in the downloads folder for exported password lists and delete them once they're safely in the password manager."
       ],
@@ -350,12 +638,24 @@
       "careful": "Don't delete the only copy of a working password or key. Save it or replace it first.",
       "proof": "The date, the places you searched and the number of secrets replaced.",
       "sources": [
-        {"title": "Stripe: check your code and files for keys", "url": "https://docs.stripe.com/keys-best-practices"}
+        {
+          "title": "Stripe: check your code and files for keys",
+          "url": "https://docs.stripe.com/keys-best-practices"
+        }
       ]
     },
     {
-      "id": "ai-and-chat", "area": "secrets", "priority": "week", "rank": 19,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "ai-and-chat",
+      "ask": 14,
+      "area": "secrets",
+      "priority": "week",
+      "rank": 20,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Set a rule for what never goes into chats or AI tools",
       "question": "Is there a clear rule about what nobody may paste into chats, documents or AI tools?",
       "why": "Text you paste may be stored, searched or seen by others. With AI tools, it depends on the product, the plan and the settings.",
@@ -372,12 +672,68 @@
       "careful": null,
       "proof": "The written rule and the list of allowed tools, with a date.",
       "sources": [
-        {"title": "Stripe: don't share keys by chat or email", "url": "https://docs.stripe.com/keys"}
+        {
+          "title": "Stripe: don't share keys by chat or email",
+          "url": "https://docs.stripe.com/keys"
+        }
       ]
     },
     {
-      "id": "owner-account", "area": "access", "priority": "today", "rank": 7,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "replace-leaked",
+      "ask": 15,
+      "checkFirst": true,
+      "area": "secrets",
+      "priority": "today",
+      "rank": 1,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
+      "action": "Replace every password or key that was exposed",
+      "question": "Have you replaced every password or key that you know was shared, pasted or leaked?",
+      "why": "Deleting a message, a file or a line of code doesn't take back a secret that someone may have copied. Only replacing it does.",
+      "check": [
+        "Think about passwords or keys sent by email or chat, shown on a shared screen, pasted into an AI tool, saved in code or known by someone who left.",
+        "For each one, look for the date it was last replaced. If you can't tell, the answer is 'not sure'."
+      ],
+      "fix": [
+        "If you see charges, emails or changes you didn't make, switch the old key off now, even if that breaks something for an hour.",
+        "If not, replace it today in this order: find everywhere it's used, make the new key, put it in each place, test a real task, then switch the old key off.",
+        "Some services let both keys work for a while. Stripe allows up to 7 days. Choose the shortest time you need.",
+        "Check that service's logs and bills since the day it leaked.",
+        "If it was saved in code, replacing it matters more than cleaning the history. GitHub says the same."
+      ],
+      "careful": "Switching a key off before the new one is in place can stop payments, emails or orders.",
+      "proof": "A list with the name of each key, the date it was replaced and the date the old one was switched off. Never the key itself.",
+      "sources": [
+        {
+          "title": "Stripe: rotate a key safely",
+          "url": "https://docs.stripe.com/keys"
+        },
+        {
+          "title": "Stripe: exposed keys",
+          "url": "https://docs.stripe.com/keys-best-practices"
+        },
+        {
+          "title": "GitHub: removing sensitive data",
+          "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"
+        }
+      ]
+    },
+    {
+      "id": "owner-account",
+      "ask": 16,
+      "area": "access",
+      "priority": "today",
+      "rank": 7,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Own your domain, email, hosting, store and code",
       "question": "Do you, and not an agency or freelancer, own the main account for your domain, email, hosting, store and code?",
       "why": "Whoever owns the main account can lock you out. The domain matters most, because it controls your website and your email.",
@@ -387,6 +743,7 @@
       ],
       "fix": [
         "Ask for the ownership to be transferred to a business account you control, with 2FA on.",
+        "For a domain, the contact details change too. Your domain company may email you to confirm the change. Sign in to its site yourself and confirm it. Without an answer, it can suspend the domain, and your site and email stop.",
         "Give the agency or freelancer their own limited login.",
         "Check that you can sign in and that everything works before you remove their old access."
       ],
@@ -397,12 +754,29 @@
         "custom": "Include the code repository, the hosting, the database, the app stores and the AI service."
       },
       "sources": [
-        {"title": "ICANN: what domain owners need to know", "url": "https://www.icann.org/en/blogs/details/do-you-have-a-domain-name-heres-what-you-need-to-know-26-3-2018-en"}
+        {
+          "title": "ICANN: what domain owners need to know",
+          "url": "https://www.icann.org/en/blogs/details/do-you-have-a-domain-name-heres-what-you-need-to-know-26-3-2018-en"
+        },
+        {
+          "title": "ICANN: rules for domain companies",
+          "url": "https://www.icann.org/resources/pages/approved-with-specs-2013-09-17-en"
+        }
       ]
     },
     {
-      "id": "who-has-access", "checkFirst": true, "area": "access", "priority": "week", "rank": 21,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "who-has-access",
+      "ask": 17,
+      "checkFirst": true,
+      "area": "access",
+      "priority": "week",
+      "rank": 22,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "List who has access, and cut what they don't need",
       "question": "Do you know everyone who can get into your main accounts, and does each person have only what they need?",
       "why": "Every admin login is another way in. Old contractors and test users are easy to forget.",
@@ -425,12 +799,24 @@
         "custom": "Check the code repository, hosting, database and app store accounts."
       },
       "sources": [
-        {"title": "Shopify: collaborator accounts", "url": "https://help.shopify.com/en/manual/your-account/users/security/collaborator-accounts"}
+        {
+          "title": "Shopify: collaborator accounts",
+          "url": "https://help.shopify.com/en/manual/your-account/users/security/collaborator-accounts"
+        }
       ]
     },
     {
-      "id": "domain-lock", "area": "access", "priority": "week", "rank": 22,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "domain-lock",
+      "ask": 18,
+      "area": "access",
+      "priority": "week",
+      "rank": 23,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Lock your domain and set it to renew",
       "question": "Is your domain locked against transfers, set to renew by itself and registered with contact details you check?",
       "why": "If the domain expires or is stolen, your website and email go with it.",
@@ -440,18 +826,39 @@
       ],
       "fix": [
         "Turn on 2FA, the transfer lock and auto-renew.",
-        "Use a contact email that still works if your own domain is down.",
-        "Put the renewal date in two calendars."
+        "Use a contact email that doesn't depend on this domain, and check it often. Your domain company may email you to confirm the change. Sign in to its site yourself and confirm it. Without an answer, it can suspend the domain, and your site and email stop.",
+        "Keep the saved card up to date, and put the renewal date in two calendars."
       ],
-      "careful": "Don't change nameservers or DNS records as part of this. You don't need to, and it can take your site and email offline.",
+      "careful": "Don't ignore the email that asks you to confirm new contact details, but don't click its link either. And don't change nameservers or DNS records as part of this. You don't need to, and it can take your site and email offline.",
       "proof": "A dated screenshot showing the lock, auto-renew and expiry date.",
       "sources": [
-        {"title": "ICANN: what domain owners need to know", "url": "https://www.icann.org/en/blogs/details/do-you-have-a-domain-name-heres-what-you-need-to-know-26-3-2018-en"}
+        {
+          "title": "ICANN: what domain owners need to know",
+          "url": "https://www.icann.org/en/blogs/details/do-you-have-a-domain-name-heres-what-you-need-to-know-26-3-2018-en"
+        },
+        {
+          "title": "ICANN: rules for domain companies",
+          "url": "https://www.icann.org/resources/pages/approved-with-specs-2013-09-17-en"
+        },
+        {
+          "title": "ICANN: domain renewal",
+          "url": "https://www.icann.org/resources/pages/domain-name-renewal-expiration-faqs-2018-12-07-en"
+        }
       ]
     },
     {
-      "id": "connected-apps", "checkFirst": true, "area": "apps", "priority": "week", "rank": 23,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "connected-apps",
+      "ask": 19,
+      "checkFirst": true,
+      "area": "apps",
+      "priority": "week",
+      "rank": 24,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Review connected apps and remove unused ones",
       "question": "Have you reviewed every app, plugin and connection in the last three months, and removed the ones you don't use?",
       "why": "Each one can reach part of your business, even if nobody has used it for a year. If its maker is broken into, your data may go too.",
@@ -475,14 +882,31 @@
         "custom": "Look at what is connected to your code repository and hosting. A developer should review the code packages too."
       },
       "sources": [
-        {"title": "Shopify: managing apps", "url": "https://help.shopify.com/en/manual/apps/managing-apps"},
-        {"title": "Shopify: uninstalling apps", "url": "https://help.shopify.com/en/manual/apps/uninstalling-apps"},
-        {"title": "WordPress: hardening", "url": "https://developer.wordpress.org/advanced-administration/security/hardening/"}
+        {
+          "title": "Shopify: managing apps",
+          "url": "https://help.shopify.com/en/manual/apps/managing-apps"
+        },
+        {
+          "title": "Shopify: uninstalling apps",
+          "url": "https://help.shopify.com/en/manual/apps/uninstalling-apps"
+        },
+        {
+          "title": "WordPress: hardening",
+          "url": "https://developer.wordpress.org/advanced-administration/security/hardening/"
+        }
       ]
     },
     {
-      "id": "limited-keys", "area": "apps", "priority": "month", "rank": 30,
-      "applies": ["store", "nocode", "custom"],
+      "id": "limited-keys",
+      "ask": 20,
+      "area": "apps",
+      "priority": "month",
+      "rank": 31,
+      "applies": [
+        "store",
+        "nocode",
+        "custom"
+      ],
       "action": "List your API keys and limit each one",
       "question": "Do you have a list of your API keys, each with one job and only the access it needs?",
       "why": "An API key is a password that one program uses to talk to another. A full-access key that leaks gives away everything at once.",
@@ -498,12 +922,23 @@
       "careful": "A key nobody recognizes may still run your checkout or emails. Look at when it was last used before you switch it off.",
       "proof": "The key list: name, purpose, access, owner and date. Never the key.",
       "sources": [
-        {"title": "Stripe: keys and permissions", "url": "https://docs.stripe.com/keys"}
+        {
+          "title": "Stripe: keys and permissions",
+          "url": "https://docs.stripe.com/keys"
+        }
       ]
     },
     {
-      "id": "site-updates", "checkFirst": true, "area": "apps", "priority": "week", "rank": 14,
-      "applies": ["store", "website"],
+      "id": "site-updates",
+      "ask": 21,
+      "checkFirst": true,
+      "area": "apps",
+      "priority": "week",
+      "rank": 14,
+      "applies": [
+        "store",
+        "website"
+      ],
       "action": "Update your site, theme and plugins",
       "question": "If you install your own site updates, are the platform, theme and every plugin up to date?",
       "why": "Attackers look for sites running old versions with known holes. Some platforms update themselves. With WordPress and similar tools, someone has to make sure it happens.",
@@ -521,12 +956,25 @@
       "careful": "An update can break a page. Don't start without a backup you know how to restore.",
       "proof": "The updates page with nothing waiting, and the date.",
       "sources": [
-        {"title": "WordPress: hardening", "url": "https://developer.wordpress.org/advanced-administration/security/hardening/"}
+        {
+          "title": "WordPress: hardening",
+          "url": "https://developer.wordpress.org/advanced-administration/security/hardening/"
+        }
       ]
     },
     {
-      "id": "page-scripts", "checkFirst": true, "area": "pages", "priority": "week", "rank": 24,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "page-scripts",
+      "ask": 22,
+      "checkFirst": true,
+      "area": "pages",
+      "priority": "week",
+      "rank": 25,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "List every script and pixel on your pages",
       "question": "Can you name every script, pixel and widget on your pages, and say why it's there?",
       "why": "A chat box, an ad pixel or a pop-up is someone else's code running on your page. If that company is broken into, the code may read what your customers type.",
@@ -546,18 +994,37 @@
         "store": "Shopify: look at 'Customer events' in the admin, then at the theme for code left by old apps."
       },
       "sources": [
-        {"title": "Stripe: why outside scripts are a risk", "url": "https://docs.stripe.com/security/guide"},
-        {"title": "Shopify: pixels and customer events", "url": "https://help.shopify.com/en/manual/promoting-marketing/pixels/overview"},
-        {"title": "Google Tag Manager: manage users", "url": "https://support.google.com/tagmanager/answer/6107011"}
+        {
+          "title": "Stripe: why outside scripts are a risk",
+          "url": "https://docs.stripe.com/security/guide"
+        },
+        {
+          "title": "Shopify: pixels and customer events",
+          "url": "https://help.shopify.com/en/manual/promoting-marketing/pixels/overview"
+        },
+        {
+          "title": "Google Tag Manager: manage users",
+          "url": "https://support.google.com/tagmanager/answer/6107011"
+        }
       ]
     },
     {
-      "id": "card-details", "area": "pages", "priority": "today", "rank": 12,
-      "applies": ["store", "nocode", "custom"],
+      "id": "card-details",
+      "ask": 23,
+      "area": "pages",
+      "priority": "today",
+      "rank": 12,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Take card details only through your payment company",
       "question": "Do customers type card details only into your payment company's own page or form?",
       "why": "If card numbers never pass through your site, forms or inbox, you have far less to protect and far less to lose.",
       "check": [
+        "If you never take card payments, answer 'doesn't apply'.",
         "Pretend to buy something. Is the card box provided by your payment company, or is it a normal form you built?",
         "Look for card numbers in emails, chat, form results and order notes."
       ],
@@ -571,13 +1038,29 @@
       "careful": "A payment form placed inside your page still depends on the other scripts on that page.",
       "proof": "A note of which payment page or form you use, and your current PCI form if you need one.",
       "sources": [
-        {"title": "Stripe: integration security guide", "url": "https://docs.stripe.com/security/guide"},
-        {"title": "PCI Council: scripts on payment pages", "url": "https://www.pcisecuritystandards.org/faq/articles/Frequently_Asked_Question/how-does-an-e-commerce-merchant-meet-the-saq-a-eligibility-criteria-for-scripts/"}
+        {
+          "title": "Stripe: integration security guide",
+          "url": "https://docs.stripe.com/security/guide"
+        },
+        {
+          "title": "PCI Council: scripts on payment pages",
+          "url": "https://www.pcisecuritystandards.org/faq/articles/Frequently_Asked_Question/how-does-an-e-commerce-merchant-meet-the-saq-a-eligibility-criteria-for-scripts/"
+        }
       ]
     },
     {
-      "id": "spf-dkim", "checkFirst": true, "area": "spoofing", "priority": "week", "rank": 25,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "spf-dkim",
+      "ask": 24,
+      "checkFirst": true,
+      "area": "spoofing",
+      "priority": "week",
+      "rank": 26,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Set up SPF and DKIM for every sender",
       "question": "Are SPF and DKIM set up for every service that sends email from your domain?",
       "why": "SPF lists who may send email for your domain. DKIM adds a signature that shows the email is real. Without them, it's easier to fake your address, and your own email may go to spam.",
@@ -595,14 +1078,32 @@
       "careful": "A wrong DNS change can stop your email. Change one thing at a time, and keep the old value so you can put it back.",
       "proof": "The list of senders with 'verified' next to each, and the date you tested.",
       "sources": [
-        {"title": "Google Workspace: set up SPF", "url": "https://knowledge.workspace.google.com/admin/security/set-up-spf"},
-        {"title": "SPF standard (RFC 7208)", "url": "https://www.rfc-editor.org/rfc/rfc7208.txt"},
-        {"title": "Microsoft 365: set up DMARC", "url": "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dmarc-configure"}
+        {
+          "title": "Google Workspace: set up SPF",
+          "url": "https://knowledge.workspace.google.com/admin/security/set-up-spf"
+        },
+        {
+          "title": "SPF standard (RFC 7208)",
+          "url": "https://www.rfc-editor.org/rfc/rfc7208.txt"
+        },
+        {
+          "title": "Microsoft 365: set up DMARC",
+          "url": "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dmarc-configure"
+        }
       ]
     },
     {
-      "id": "dmarc", "area": "spoofing", "priority": "month", "rank": 29,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "dmarc",
+      "ask": 25,
+      "area": "spoofing",
+      "priority": "month",
+      "rank": 30,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Raise DMARC in steps until it blocks fakes",
       "question": "Does your DMARC record tell other mail services to block fakes, after you checked that your real email passes?",
       "why": "DMARC tells other mail services what to do with email that fails both checks. While it's set to 'none', it only sends reports and blocks nothing.",
@@ -620,14 +1121,31 @@
       "careful": "Going straight to quarantine or reject can stop your own invoices, order emails and newsletters. If real email goes missing, go back a step.",
       "proof": "The record itself, the date of each step and the last report you read.",
       "sources": [
-        {"title": "Google Workspace: DMARC rollout", "url": "https://knowledge.workspace.google.com/admin/security/recommended-dmarc-rollout"},
-        {"title": "Google Workspace: set up DMARC", "url": "https://knowledge.workspace.google.com/admin/security/set-up-dmarc"},
-        {"title": "Microsoft 365: set up DMARC", "url": "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dmarc-configure"}
+        {
+          "title": "Google Workspace: DMARC rollout",
+          "url": "https://knowledge.workspace.google.com/admin/security/recommended-dmarc-rollout"
+        },
+        {
+          "title": "Google Workspace: set up DMARC",
+          "url": "https://knowledge.workspace.google.com/admin/security/set-up-dmarc"
+        },
+        {
+          "title": "Microsoft 365: set up DMARC",
+          "url": "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dmarc-configure"
+        }
       ]
     },
     {
-      "id": "private-data", "checkFirst": true, "area": "code", "priority": "today", "rank": 8,
-      "applies": ["nocode", "custom"],
+      "id": "private-data",
+      "ask": 26,
+      "checkFirst": true,
+      "area": "code",
+      "priority": "today",
+      "rank": 8,
+      "applies": [
+        "nocode",
+        "custom"
+      ],
       "action": "Test that strangers can't open private data",
       "question": "Have you tested that a stranger, or another customer, can't open someone's private data in your app?",
       "why": "An app can look private and still hand over another customer's records to anyone who changes a link.",
@@ -649,12 +1167,60 @@
         "custom": "The AI-built app audit has 20 code checks, with examples: https://github.com/slashdevhq/ai-built-app-security-audit"
       },
       "sources": [
-        {"title": "AI-built app security audit", "url": "https://github.com/slashdevhq/ai-built-app-security-audit"}
+        {
+          "title": "AI-built app security audit",
+          "url": "https://github.com/slashdevhq/ai-built-app-security-audit"
+        }
       ]
     },
     {
-      "id": "code-review", "area": "code", "priority": "week", "rank": 26,
-      "applies": ["custom"],
+      "id": "software-updates",
+      "ask": 27,
+      "checkFirst": true,
+      "area": "code",
+      "priority": "week",
+      "rank": 15,
+      "applies": [
+        "custom"
+      ],
+      "action": "Install security updates for your software",
+      "question": "Does someone install security updates for the software your app is built on, and do you know the date of the last one?",
+      "why": "Your app is built on other people's code: packages, a framework, a database and a server. When a hole in one becomes public, attackers look for apps that haven't updated.",
+      "check": [
+        "Ask whoever looks after the code: when was the last security update for the packages, the framework, the database and the server? 'It works fine' is a no.",
+        "Ask where alerts about unsafe packages go, and who reads them. GitHub calls these Dependabot alerts, and an admin has to turn them on.",
+        "If a hosting company runs the servers for you, ask which parts it updates and which are yours."
+      ],
+      "fix": [
+        "Name one person, and a day each month for updates.",
+        "Turn on alerts for unsafe packages.",
+        "Make a backup. Update on a test copy first, and try the main tasks: sign in, pay, send an email.",
+        "Then update the live app at a quiet time, with a way to go back.",
+        "Start with fixes for holes that are already being used in attacks. CISA keeps a public list.",
+        "Plan to move off versions that no longer get security fixes."
+      ],
+      "careful": "An update can break your app. Never run it on the live app first, and don't install a brand new version the hour it comes out unless it fixes an urgent hole.",
+      "proof": "The date of the last security update for each part, and the name of the person who does it.",
+      "sources": [
+        {
+          "title": "GitHub: Dependabot alerts",
+          "url": "https://docs.github.com/en/code-security/dependabot/dependabot-alerts/about-dependabot-alerts"
+        },
+        {
+          "title": "CISA: known exploited vulnerabilities",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ]
+    },
+    {
+      "id": "code-review",
+      "ask": 28,
+      "area": "code",
+      "priority": "week",
+      "rank": 27,
+      "applies": [
+        "custom"
+      ],
       "action": "Have your code checked by someone else",
       "question": "Has someone who didn't write your code checked its logins, database rules, payments and secret keys?",
       "why": "Code that works can still be unsafe. The person or AI that wrote it can miss the same thing twice.",
@@ -671,13 +1237,27 @@
       "careful": "Never let anyone test your live app until you've agreed in writing what they may do, and when.",
       "proof": "The dated report and the list of what was fixed.",
       "sources": [
-        {"title": "AI-built app security audit", "url": "https://github.com/slashdevhq/ai-built-app-security-audit"},
-        {"title": "GitHub: push protection", "url": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection"}
+        {
+          "title": "AI-built app security audit",
+          "url": "https://github.com/slashdevhq/ai-built-app-security-audit"
+        },
+        {
+          "title": "GitHub: push protection",
+          "url": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection"
+        }
       ]
     },
     {
-      "id": "automations", "area": "code", "priority": "week", "rank": 27,
-      "applies": ["store", "nocode", "custom"],
+      "id": "automations",
+      "ask": 29,
+      "area": "code",
+      "priority": "week",
+      "rank": 28,
+      "applies": [
+        "store",
+        "nocode",
+        "custom"
+      ],
       "action": "Put limits and approvals on automations and AI agents",
       "question": "Do your automations and AI agents need a person's OK before they pay, refund, delete or email many people?",
       "why": "An automation repeats a mistake very fast. An AI agent can also be steered by text inside an email, a web page or a file it reads.",
@@ -693,12 +1273,24 @@
       "careful": "Test changes on a copy or with one record. A new approval step can hold up real orders.",
       "proof": "The list of automations with their limits, and a note of one test that stopped for approval.",
       "sources": [
-        {"title": "Stripe: keys and approvals for AI agents", "url": "https://docs.stripe.com/keys"}
+        {
+          "title": "Stripe: keys and approvals for AI agents",
+          "url": "https://docs.stripe.com/keys"
+        }
       ]
     },
     {
-      "id": "leavers", "area": "team", "priority": "week", "rank": 28,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "leavers",
+      "ask": 30,
+      "area": "team",
+      "priority": "week",
+      "rank": 29,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Close access the day someone leaves",
       "question": "When someone leaves, do you close all their access the same day, using a checklist?",
       "why": "Former staff, freelancers and agencies often keep working logins for months, simply because nobody looked.",
@@ -716,13 +1308,28 @@
       "careful": "Deleting an account too early can lose files, email and automations that run as that person. Block first, delete later.",
       "proof": "A finished, dated checklist for the last person who left.",
       "sources": [
-        {"title": "Google Workspace: after an employee leaves", "url": "https://knowledge.workspace.google.com/admin/users/maintain-data-security-after-an-employee-leaves"},
-        {"title": "Microsoft 365: remove a former employee", "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/remove-former-employee"}
+        {
+          "title": "Google Workspace: after an employee leaves",
+          "url": "https://knowledge.workspace.google.com/admin/users/maintain-data-security-after-an-employee-leaves"
+        },
+        {
+          "title": "Microsoft 365: remove a former employee",
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/remove-former-employee"
+        }
       ]
     },
     {
-      "id": "backup-copy", "area": "backups", "priority": "week", "rank": 13,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "backup-copy",
+      "ask": 31,
+      "area": "backups",
+      "priority": "week",
+      "rank": 13,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Keep a separate copy of what you can't rebuild",
       "question": "Is there a recent copy of everything you couldn't rebuild, kept in a separate account?",
       "why": "If your only backup sits inside the same account, one thief or one mistake can delete both.",
@@ -746,14 +1353,32 @@
         "custom": "Back up the database and uploaded files. Your code is usually safe in its repository, but your data isn't there."
       },
       "sources": [
-        {"title": "CISA: back up business data", "url": "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data"},
-        {"title": "Shopify: duplicate a theme", "url": "https://help.shopify.com/en/manual/online-store/themes/managing-themes/duplicating-themes"},
-        {"title": "Shopify: export products", "url": "https://help.shopify.com/en/manual/products/import-export/export-products"}
+        {
+          "title": "CISA: back up business data",
+          "url": "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data"
+        },
+        {
+          "title": "Shopify: duplicate a theme",
+          "url": "https://help.shopify.com/en/manual/online-store/themes/managing-themes/duplicating-themes"
+        },
+        {
+          "title": "Shopify: export products",
+          "url": "https://help.shopify.com/en/manual/products/import-export/export-products"
+        }
       ]
     },
     {
-      "id": "restore-test", "area": "backups", "priority": "month", "rank": 31,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "restore-test",
+      "ask": 32,
+      "area": "backups",
+      "priority": "month",
+      "rank": 32,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Restore a backup and check that it works",
       "question": "Have you restored a backup in the last year and checked that the result works?",
       "why": "A backup you've never restored is a guess. It may be empty, incomplete or too slow to help.",
@@ -769,12 +1394,24 @@
       "careful": "Restoring over the live version can wipe out newer orders. A test copy may also send real emails or charge real cards, so switch those off in it first.",
       "proof": "A note with the date, what you restored, how long it took and what was missing.",
       "sources": [
-        {"title": "CISA: back up business data", "url": "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data"}
+        {
+          "title": "CISA: back up business data",
+          "url": "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data"
+        }
       ]
     },
     {
-      "id": "bad-day-plan", "area": "badday", "priority": "month", "rank": 32,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "bad-day-plan",
+      "ask": 33,
+      "area": "badday",
+      "priority": "month",
+      "rank": 33,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Write and print a one-page plan for a bad day",
       "question": "Is there a one-page plan for a bad day that you can open without your email or laptop?",
       "why": "People make costly mistakes when they're scared. A short plan tells them who to call and what not to touch.",
@@ -791,12 +1428,24 @@
       "careful": "Don't put passwords or recovery codes in the plan.",
       "proof": "The printed plan and the date you practiced.",
       "sources": [
-        {"title": "FTC: data breach response guide", "url": "https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business"}
+        {
+          "title": "FTC: data breach response guide",
+          "url": "https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business"
+        }
       ]
     },
     {
-      "id": "alerts", "area": "badday", "priority": "month", "rank": 33,
-      "applies": ["store", "website", "nocode", "custom"],
+      "id": "alerts",
+      "ask": 34,
+      "area": "badday",
+      "priority": "month",
+      "rank": 34,
+      "applies": [
+        "store",
+        "website",
+        "nocode",
+        "custom"
+      ],
       "action": "Send sign-in and payout alerts to people who read them",
       "question": "Would someone notice a strange sign-in, a new admin or a changed payout account the same day?",
       "why": "The longer someone is inside, the more they can take. A warning that goes to an unread inbox doesn't help.",
@@ -816,9 +1465,18 @@
         "store": "Shopify: Settings, General, Resources, Store activity log. For users, Settings, Users, Security."
       },
       "sources": [
-        {"title": "Shopify: activity logs", "url": "https://help.shopify.com/en/manual/shopify-admin/activity-logs"},
-        {"title": "Shopify: user activity and login history", "url": "https://help.shopify.com/en/manual/your-account/users/security/user-management-activity-log"},
-        {"title": "Google: secure a hacked account", "url": "https://support.google.com/accounts/answer/6294825"}
+        {
+          "title": "Shopify: activity logs",
+          "url": "https://help.shopify.com/en/manual/shopify-admin/activity-logs"
+        },
+        {
+          "title": "Shopify: user activity and login history",
+          "url": "https://help.shopify.com/en/manual/your-account/users/security/user-management-activity-log"
+        },
+        {
+          "title": "Google: secure a hacked account",
+          "url": "https://support.google.com/accounts/answer/6294825"
+        }
       ]
     }
   ]

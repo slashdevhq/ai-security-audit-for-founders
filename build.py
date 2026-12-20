@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write CHECKLIST.md, audit.html and the two lists in README.md from data/questions.json.
+"""Write CHECKLIST.md, audit.html, the two lists in README.md and the first hour in templates/bad-day-plan.md from data/questions.json.
 
     python3 build.py           write the files
     python3 build.py --check   change nothing, and fail if a file is out of date
@@ -27,13 +27,15 @@ def checklist(data):
     out = [
         f"# The {total} questions",
         "",
-        "**How to use this:** answer yes, no, not sure or doesn't apply. \"Not sure\" is never a yes. Work through your open answers in the order of the first list. The order is our judgment, not a standard.",
+        "**How to use this:** answer yes, no, not sure or doesn't apply. \"Not sure\" is never a yes. The questions are numbered in an easy order to ask them, starting with the first five topics. Fix your open answers in the order of the fix-first list. Both orders are our judgment, not a standard.",
         "",
         "**Look only at accounts, files and sites that belong to your business.** Don't write passwords, keys or recovery codes in your answers.",
         "",
         f"**Last checked: {data['checked']}.** Menus change, so if a step doesn't match your screen, open the linked help page. Prefer to click through it? Open [audit.html](audit.html) on your computer.",
         "",
         "## Fix-first order",
+        "",
+        "This is for your fixes, not for asking.",
         "",
         "| | Fix | When | " + " | ".join(t["short"] for t in types.values()) + " |",
         "|---:|---|---|" + ":---:|" * len(types),
@@ -48,8 +50,8 @@ def checklist(data):
         for q in (q for q in data["questions"] if q["area"] == area["id"]):
             names = [types[t]["name"].lower() for t in types if t in q["applies"]]
             who = "everyone" if len(names) == len(types) else ", ".join(names)
-            out += [f'<a id="{q["id"]}"></a>', "", f"### {q['question']}", "",
-                    f"**{data['priorities'][q['priority']]['name']}** (number {q['rank']} in the fix-first order). For: {who}.", "",
+            out += [f'<a id="{q["id"]}"></a>', "", f"### {q['ask']}. {q['question']}", "",
+                    f"**{data['priorities'][q['priority']]['name']}** (fix-first number {q['rank']}). For: {who}.", "",
                     f"**Why it matters:** {q['why']}", "", "**How to check:**", ""]
             out += [f"- {step}" for step in q["check"]]
             out += [f"- *{types[t]['name']}:* {note}" for t, note in q.get("byType", {}).items()]
@@ -98,7 +100,12 @@ def readme(data):
     return fill(fill(text, "today", "\n".join(today)), "matrix", "\n".join(matrix))
 
 
-FILES = {"CHECKLIST.md": checklist, "audit.html": page, "README.md": readme}
+def bad_day_plan(data):
+    steps = "\n".join(f"{n}. **{s['title']}** {s['text']}" for n, s in enumerate(data["firstHour"], 1))
+    return fill((HERE / "templates/bad-day-plan.md").read_text(encoding="utf-8"), "first hour", steps)
+
+
+FILES = {"CHECKLIST.md": checklist, "audit.html": page, "README.md": readme, "templates/bad-day-plan.md": bad_day_plan}
 
 
 def main(args):

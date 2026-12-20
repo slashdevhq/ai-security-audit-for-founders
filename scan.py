@@ -3,7 +3,8 @@
 
     python3 scan.py path/to/folder
 
-It prints the file, the line and the type of secret, never the secret. It changes nothing.
+It prints the file, the line and the type of secret, never the text it found inside the file.
+It hides file names that look like they hold a secret, but it can't recognize every one. It changes nothing.
 "Nothing found" is not an all-clear: it can't read every kind of file, and it misses things.
 
 Exit codes: 0 = nothing found, 1 = something to look at, 2 = could not run or finish.
@@ -17,9 +18,11 @@ import os
 import re
 import stat
 import sys
+import unicodedata
 from collections import namedtuple
 
 MAX_BYTES = 5_000_000
+MAC_DATA = "/System/Volumes/Data"
 SHOW_SKIPPED = 10  # names shown for each reason, unless --all is used
 
 Finding = namedtuple("Finding", "group file line what")
@@ -75,7 +78,8 @@ MAYBE_ONLY = {"Google API key": "Google API key. Some are public on purpose, so 
 JWT = re.compile(r"(?<![\w-])eyJ[\w-]{10,2000}\.(eyJ[\w-]{10,4000})\.[\w-]{10,2000}")
 
 # A word such as "password", then a separator, then a value on the same line.
-PASSWORD_WORD = (r"(?:pass(?:word|wd|phrase|code|wort)|(?<![a-z])(?:pass|pw)(?![a-z])|pwd|kennwort|contrase(?:ñ|n)a|senha|mot de passe"
+PASSWORDS = r"pass(?:word|wd|phrase|code|wort)|(?<![a-z])(?:pass|pw)(?![a-z])|pwd|kennwort|contrase(?:ñ|n)a|senha|mot de passe"
+PASSWORD_WORD = (r"(?:" + PASSWORDS +
                  r"|secret|(?:api|access|auth|private|secret|account|encryption|signing)[ _-]?key|token)\d{0,2}(?:_\w{1,20})?")
 GAP = r"[^\S\n]{0,5}"
 VALUE = r"([^\s\"'`,;<>|]{6,200})"
@@ -97,13 +101,21 @@ NOT_A_PASSWORD = {"required", "optional", "disabled", "undefined", "password", "
 EXAMPLE = re.compile(r"(?i)x{5,}|\*{3,}|\.\.\.|your[_-]?(?:key|token|secret|api|password)|example|placeholder|changeme|change[_-]me"
                      r"|replace[_-]?(?:me|with|this)|dummy|user:pass(?:word)?@|:password@")
 CODE_VALUE = re.compile(r"(?i)[$({\[]|[.~]{0,2}/[^/\s]+/|process\.|import\.meta|os\.|env[.\[]|self\.|this\.|https?:|pk_|sb_publishable_|(?:true|false|null|none|string|undefined|required|optional)\b")
-PASSWORD_COLUMN = re.compile(r"(?i)^(?:login[ _-]?)?(?:password|passwort|pass|pwd|pw|passwd|contraseña)$")
+PASSWORD_COLUMN = re.compile(r"(?i)^(?:login[ _-]?)?(?:passwords?|passwort|passcodes?|passphrase|pass|pwd|pw|passwd|kennwort|contraseña|senha|mot de passe|pin)$")
 
 # File and folder names can hold a secret too, so they are checked before printing.
-# A name that says "password" is hidden unless the next word is an ordinary one, such as "password-reset".
-NAME_PASSWORD = re.compile(
-    r"(?i)(?:pass(?:word|wd|code|phrase)|pwd)s?[\W_]*(?!(?:reset|manager|policy|field|input|form|hash|forgot|change|update|page|test|list)s?(?:[\W_]|$))[^\W_]"
-    r"|(?:secret|key|token|login|pin)s?[\s_=:().,-]{1,5}(?=\S*\d)\S{4,}")
+# A name with a password word is hidden, unless every other word in it is an ordinary one, as in "password-reset".
+NAME_PASSWORD = re.compile(r"(?i)(?:" + PASSWORDS.replace(" ", r"[\W_]+") + r"|secret(?!ar))(?:s(?![a-z]))?")
+NAME_KEY = re.compile(r"(?i)(?:(?<![a-z])(?:login|pin|key)|token)s?(?![a-z])[\W_]*(?=.*\d)[^\W_]")  # weaker words need a digit after them
+ORDINARY = set("""a an and api app auth button change changed changes check checker client code component config confirm controller
+    create css docs edit email error expired field for forgot form generator guide hash hashed hasher hashing help helper helpers hide
+    how html index input lib link list login manager message modal model module new of old page policy prompt provider request required
+    reset rule rules schema screen server service set setup show spec store strength template test tests the to type types update
+    updated user util utils validate validation validator view web""".split())
+TEXT_TYPES = set(""".txt .md .log .text .csv .tsv .json .js .mjs .ts .jsx .tsx .vue .svelte .py .php .rb .go .rs .java .cs .swift .kt .sh
+    .html .htm .css .scss .liquid .xml .yml .yaml .toml .ini .conf .cfg .env .sql .eml .rtf .bak .lock""".split())
+# A folder named after passwords often has one in each file name, so those names are all hidden.
+FOLDER_PASSWORD = re.compile(r"(?i)^(?:.*[\W_])?(?:" + PASSWORDS + r"|secret)s?(?:[\W_].*)?$")
 NAME_RANDOM = re.compile(r"(?=[\w+=-]*\d)(?=[\w+=-]*[a-z])(?=[\w+=-]*[A-Z])[\w+=-]{20,}|[0-9a-fA-F]{32,}")
 
 
@@ -170,6 +182,8 @@ def find_in_text(text, is_note=False):
 def password_column(text):
     """Does this table have a password column with something in it? Password managers export these."""
     lines = text.splitlines()
+    if lines and re.fullmatch(r"(?i)\"?sep=.\"?", lines[0].strip()):  # some spreadsheets add this line first
+        lines = lines[1:]
     delimiter = max(",;\t", key=lines[0].count) if lines else ","
     rows, columns = csv.reader(lines, delimiter=delimiter), []
     try:
@@ -284,13 +298,32 @@ def scan(root):
 
 # ---------- Safe printing ----------
 
+def unusual_words(text):
+    """How many words in a name aren't ordinary ones. Splits "resetPassword" too."""
+    return sum(word.lower() not in ORDINARY for word in re.findall(r"[A-Z]?[^\W\d_A-Z]+|[A-Z]+|\d+", text))
+
+
 def name_has_secret(name):
-    return any(pattern.search(name) for _, pattern in KNOWN) or bool(NAME_PASSWORD.search(os.path.splitext(name)[0]))
+    name = unicodedata.normalize("NFC", name)  # a Mac can save "ñ" as two characters
+    stem, ext = os.path.splitext(name)
+    if ext.lower() not in TEXT_TYPES | set(UNREADABLE) | set(VAULTS):
+        stem = name  # what follows the dot may be part of a password
+    if any(pattern.search(name) for _, pattern in KNOWN) or NAME_KEY.search(stem):
+        return True
+    rest = NAME_PASSWORD.sub(" ", stem)
+    if rest != stem and unusual_words(rest):
+        return True
+    after_login = re.split(r"(?i)(?<![a-z])logins?(?![a-z])", stem, maxsplit=1)[1:]
+    return bool(after_login) and unusual_words(after_login[0]) >= 2  # such as "login sam ..."
 
 
 def safe_name(parts):
-    """A path that is safe to print. A name that may hold a secret is replaced, not shortened."""
-    clean = ["[name hidden, it may hold a secret]" if name_has_secret(p) or NAME_RANDOM.search(p) else p for p in parts]
+    """A path to print. A name that looks like it holds a secret is replaced, not shortened. It can't catch every one."""
+    clean, private = [], False
+    for part in parts:
+        hide = private or name_has_secret(part) or NAME_RANDOM.search(part)
+        clean.append("[name hidden, it may hold a secret]" if hide else part)
+        private = private or bool(FOLDER_PASSWORD.match(unicodedata.normalize("NFC", part)))
     return "".join(c if c.isprintable() else "?" for c in "/".join(clean)) or "the folder itself"
 
 
@@ -337,12 +370,14 @@ def check_folder(folder):
     if not os.path.isdir(folder):
         return "That folder doesn't exist, or it isn't a folder."
     home = os.path.realpath(os.path.expanduser("~"))
-    while True:  # the home folder itself, then each folder above it
-        if os.path.exists(home) and os.path.samefile(folder, home):
-            return "That is your whole home folder or more. Choose one smaller folder, such as one project."
-        if os.path.dirname(home) == home:
-            return None
-        home = os.path.dirname(home)
+    for above in (home, MAC_DATA + home):  # a Mac shows the same home folder in two places
+        while True:  # the home folder itself, then each folder above it
+            if os.path.exists(above) and os.path.samefile(folder, above):
+                return "That is your whole home folder or more. Choose one smaller folder, such as one project."
+            if os.path.dirname(above) == above:
+                break
+            above = os.path.dirname(above)
+    return None
 
 
 def main(argv=None):
@@ -350,6 +385,9 @@ def main(argv=None):
     parser.add_argument("folder", help="the folder to look in")
     parser.add_argument("--all", action="store_true", help="list every file that was not read")
     args = parser.parse_args(argv)
+    for stream in (sys.stdout, sys.stderr):  # some screens can't show every letter in a file name
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
     try:
         problem = check_folder(args.folder)
         if problem:

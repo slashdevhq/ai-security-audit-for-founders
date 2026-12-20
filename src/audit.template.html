@@ -10,7 +10,7 @@
 :root { --ink: #10182b; --soft: #4b5670; --line: #cfd6e4; --paper: #fff; --back: #f3f5fa; --blue: #1d4fd7; --blue-soft: #e8eeff; --red: #a3231b; --amber: #7a4a00; }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 76px; }
-body { margin: 0; background: var(--back); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: break-word; }
+body { margin: 0; background: var(--back); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
 main, .top, .bar div { max-width: 820px; margin: 0 auto; padding: 0 20px; }
 .top { padding-top: 36px; padding-bottom: 4px; }
 h1 { font-size: clamp(1.75rem, 5vw, 2.4rem); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 12px; text-wrap: balance; }
@@ -40,14 +40,14 @@ label:has(input:checked) { border-color: var(--blue); background: var(--blue-sof
 input:focus-visible, a:focus-visible, summary:focus-visible, button:focus-visible, h2:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .bar a:focus-visible { outline-color: #fff; }
 summary { cursor: pointer; color: var(--blue); font-weight: 600; padding: 9px 0; }
-details ul, .item ul, .item ol { margin: 4px 0 12px; padding-left: 22px; }
+details ul, details ol, .item ul, .item ol { margin: 4px 0 12px; padding-left: 22px; }
 li { margin-bottom: 6px; }
 button { font: inherit; font-weight: 650; color: #fff; background: var(--blue); border: 0; border-radius: 8px; padding: 12px 20px; min-height: 48px; cursor: pointer; }
 button:hover { background: #163fae; }
 .list { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 24px; margin: 20px 0 56px; }
 .list h2 { margin-top: 0; }
 .list h3 { border-top: 2px solid var(--ink); padding-top: 14px; }
-.item { display: grid; grid-template-columns: 22px 1fr; gap: 0 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.item { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 0 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .box { width: 20px; height: 20px; border: 2px solid var(--ink); border-radius: 3px; margin-top: 3px; }
 .item h4 { margin: 0 0 2px; font-size: 1.04rem; }
 .item p { margin-bottom: 6px; }
@@ -55,6 +55,8 @@ button:hover { background: #163fae; }
 .no { color: var(--red); }
 .unsure { color: var(--amber); }
 .small { font-size: .95rem; }
+.urgent { background: var(--paper); border: 2px solid var(--red); border-radius: 10px; padding: 4px 16px; margin: 16px 0; }
+.urgent summary { color: var(--red); }
 .plain { padding-left: 20px; }
 @media (max-width: 480px) { .list { padding: 18px 16px; } .question { padding: 16px; } .answers label { flex: 1 1 42%; } }
 @media print {
@@ -76,7 +78,12 @@ button:hover { background: #163fae; }
   <p>Say what you run, answer in plain words, and print a list of what to fix first. You don't need to be technical.</p>
   <p><strong>Nothing you answer leaves this page.</strong> Nothing is saved either, so your answers are gone when you close or reload it. Print your list before you leave.</p>
   <p class="soft">Never type passwords, keys or customer data anywhere in an audit. This page only has buttons. It can't look at your accounts, so it only knows what you tell it.</p>
-  <noscript><p><strong>This page needs JavaScript, which is off in your browser. Use CHECKLIST.md instead. It has the same questions.</strong></p></noscript>
+  <noscript><p><strong>This page needs JavaScript, which is off in your browser. Use CHECKLIST.md instead. It has the same questions. If you're being attacked right now, open templates/bad-day-plan.md.</strong></p></noscript>
+  <details class="urgent"><summary>Being attacked right now? Open this first</summary>
+    <p>Use a phone or computer you trust. Start with the step that fits, then go down the list.</p>
+    <ol id="first-hour"></ol>
+    <p><strong>Talk by phone.</strong> The thief may be reading your email and chat. <strong>Don't</strong> pay a ransom, write to customers or wipe a computer before you've talked to the insurer and lawyer.</p>
+  </details>
 </header>
 <nav class="bar" aria-label="Progress"><div><p id="progress"></p><a href="#list-title">See my list</a></div></nav>
 <main>
@@ -174,7 +181,7 @@ function showList() {
   if (!picked.size) { place.append(el("p", null, "Your list is empty because you haven't picked what you run.")); return; }
   place.append(el("p", { class: "soft" }, new Date().toLocaleDateString("en", { dateStyle: "long" }) + ". For: " +
     [...picked].map((type) => data.types[type].name.toLowerCase()).join(", ") + "."));
-  place.append(el("p", null, "Start at the top and finish one thing before the next. If you think someone is in your accounts right now, stop and follow \"Being attacked right now?\" in the guide."));
+  place.append(el("p", null, "Start at the top and finish one thing before the next. If you think someone is in your accounts right now, stop and follow \"Being attacked right now?\" at the top of audit.html."));
   const button = el("button", { type: "button", class: "noprint" }, "Print or save as PDF");
   button.addEventListener("click", () => window.print());
   place.append(button);
@@ -191,6 +198,7 @@ function showList() {
   place.append(el("p", { class: "small soft" }, "This list only shows what you told it. It isn't a test of your systems and doesn't prove that you're secure. General information, not legal advice. Questions last checked " + data.checked + "."));
 }
 
+document.getElementById("first-hour").append(...data.firstHour.map((step) => el("li", null, el("strong", null, step.title), " " + step.text)));
 showTypes();
 showQuestions();
 showList();

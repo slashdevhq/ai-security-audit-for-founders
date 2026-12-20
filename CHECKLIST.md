@@ -1,12 +1,14 @@
-# The 33 questions
+# The 34 questions
 
-**How to use this:** answer yes, no, not sure or doesn't apply. "Not sure" is never a yes. Work through your open answers in the order of the first list. The order is our judgment, not a standard.
+**How to use this:** answer yes, no, not sure or doesn't apply. "Not sure" is never a yes. The questions are numbered in an easy order to ask them, starting with the first five topics. Fix your open answers in the order of the fix-first list. Both orders are our judgment, not a standard.
 
 **Look only at accounts, files and sites that belong to your business.** Don't write passwords, keys or recovery codes in your answers.
 
 **Last checked: December 20, 2026.** Menus change, so if a step doesn't match your screen, open the linked help page. Prefer to click through it? Open [audit.html](audit.html) on your computer.
 
 ## Fix-first order
+
+This is for your fixes, not for asking.
 
 | | Fix | When | Store | Website | No-code | Custom code |
 |---:|---|---|:---:|:---:|:---:|:---:|
@@ -21,29 +23,30 @@
 | 9 | [Search your files and chats for passwords and keys](#find-secrets) | Do today | yes | yes | yes | yes |
 | 10 | [Tell everyone: never paste a command from a website](#paste-commands) | Do today | yes | yes | yes | yes |
 | 11 | [Turn on automatic updates](#updates) | Do today | yes | yes | yes | yes |
-| 12 | [Take card details only through your payment company](#card-details) | Do today | yes |  | yes | yes |
+| 12 | [Take card details only through your payment company](#card-details) | Do today | yes | yes | yes | yes |
 | 13 | [Keep a separate copy of what you can't rebuild](#backup-copy) | Do this week | yes | yes | yes | yes |
 | 14 | [Update your site, theme and plugins](#site-updates) | Do this week | yes | yes |  |  |
-| 15 | [Move key accounts to passkeys or security keys](#twofa-strong) | Do this week | yes | yes | yes | yes |
-| 16 | [Turn on phishing protection and name who gets reports](#phishing-settings) | Do this week | yes | yes | yes | yes |
-| 17 | [Encrypt computers and make them lock](#encryption-lock) | Do this week | yes | yes | yes | yes |
-| 18 | [Cut down browser extensions](#extensions) | Do this week | yes | yes | yes | yes |
-| 19 | [Set a rule for what never goes into chats or AI tools](#ai-and-chat) | Do this week | yes | yes | yes | yes |
-| 20 | [Give each person their own login](#shared-logins) | Do this week | yes | yes | yes | yes |
-| 21 | [List who has access, and cut what they don't need](#who-has-access) | Do this week | yes | yes | yes | yes |
-| 22 | [Lock your domain and set it to renew](#domain-lock) | Do this week | yes | yes | yes | yes |
-| 23 | [Review connected apps and remove unused ones](#connected-apps) | Do this week | yes | yes | yes | yes |
-| 24 | [List every script and pixel on your pages](#page-scripts) | Do this week | yes | yes | yes | yes |
-| 25 | [Set up SPF and DKIM for every sender](#spf-dkim) | Do this week | yes | yes | yes | yes |
-| 26 | [Have your code checked by someone else](#code-review) | Do this week |  |  |  | yes |
-| 27 | [Put limits and approvals on automations and AI agents](#automations) | Do this week | yes |  | yes | yes |
-| 28 | [Close access the day someone leaves](#leavers) | Do this week | yes | yes | yes | yes |
-| 29 | [Raise DMARC in steps until it blocks fakes](#dmarc) | Do this month | yes | yes | yes | yes |
-| 30 | [List your API keys and limit each one](#limited-keys) | Do this month | yes |  | yes | yes |
-| 31 | [Restore a backup and check that it works](#restore-test) | Do this month | yes | yes | yes | yes |
-| 32 | [Write and print a one-page plan for a bad day](#bad-day-plan) | Do this month | yes | yes | yes | yes |
-| 33 | [Send sign-in and payout alerts to people who read them](#alerts) | Do this month | yes | yes | yes | yes |
-| | **Questions to answer** | | 31 | 28 | 31 | 32 |
+| 15 | [Install security updates for your software](#software-updates) | Do this week |  |  |  | yes |
+| 16 | [Move key accounts to passkeys or security keys](#twofa-strong) | Do this week | yes | yes | yes | yes |
+| 17 | [Turn on phishing protection and name who gets reports](#phishing-settings) | Do this week | yes | yes | yes | yes |
+| 18 | [Encrypt computers and make them lock](#encryption-lock) | Do this week | yes | yes | yes | yes |
+| 19 | [Cut down browser extensions](#extensions) | Do this week | yes | yes | yes | yes |
+| 20 | [Set a rule for what never goes into chats or AI tools](#ai-and-chat) | Do this week | yes | yes | yes | yes |
+| 21 | [Give each person their own login](#shared-logins) | Do this week | yes | yes | yes | yes |
+| 22 | [List who has access, and cut what they don't need](#who-has-access) | Do this week | yes | yes | yes | yes |
+| 23 | [Lock your domain and set it to renew](#domain-lock) | Do this week | yes | yes | yes | yes |
+| 24 | [Review connected apps and remove unused ones](#connected-apps) | Do this week | yes | yes | yes | yes |
+| 25 | [List every script and pixel on your pages](#page-scripts) | Do this week | yes | yes | yes | yes |
+| 26 | [Set up SPF and DKIM for every sender](#spf-dkim) | Do this week | yes | yes | yes | yes |
+| 27 | [Have your code checked by someone else](#code-review) | Do this week |  |  |  | yes |
+| 28 | [Put limits and approvals on automations and AI agents](#automations) | Do this week | yes |  | yes | yes |
+| 29 | [Close access the day someone leaves](#leavers) | Do this week | yes | yes | yes | yes |
+| 30 | [Raise DMARC in steps until it blocks fakes](#dmarc) | Do this month | yes | yes | yes | yes |
+| 31 | [List your API keys and limit each one](#limited-keys) | Do this month | yes |  | yes | yes |
+| 32 | [Restore a backup and check that it works](#restore-test) | Do this month | yes | yes | yes | yes |
+| 33 | [Write and print a one-page plan for a bad day](#bad-day-plan) | Do this month | yes | yes | yes | yes |
+| 34 | [Send sign-in and payout alerts to people who read them](#alerts) | Do this month | yes | yes | yes | yes |
+| | **Questions to answer** | | 31 | 29 | 31 | 33 |
 
 If you run more than one kind, answer the questions for each.
 
@@ -53,9 +56,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="password-manager"></a>
 
-### Does everyone who works in the business use a password manager, with a different password for every account?
+### 1. Does everyone who works in the business use a password manager, with a different password for every account?
 
-**Do today** (number 6 in the fix-first order). For: everyone.
+**Do today** (fix-first number 6). For: everyone.
 
 **Why it matters:** When one website leaks its passwords, thieves try the same ones everywhere else. If a password is reused, one leak opens several of your accounts.
 
@@ -72,17 +75,17 @@ If you run more than one kind, answer the questions for each.
 4. Move the important accounts first: email, domain, bank, store and code. Give each a new password made by the tool.
 5. Change passwords when they may have leaked, not on a calendar. NIST says websites must not force regular changes without a reason.
 
-**Take care:** If you lose the main password and the recovery method, you may lose everything inside. Test the recovery method before you move the important accounts.
+**Take care:** If you lose the main password and the recovery method, you may lose everything inside. Test the recovery method before you move the important accounts. Changing an email password can also stop a form, store or printer that sends mail with it. Google cancels its app passwords when you change the main one. List those first.
 
 **Good proof:** The member list of your password manager matches your list of people. Don't save screenshots that show passwords.
 
-**Sources:** [CISA: Use strong passwords](https://www.cisa.gov/secure-our-world/use-strong-passwords), [NIST SP 800-63B](https://pages.nist.gov/800-63-4/sp800-63b.html)
+**Sources:** [CISA: Use strong passwords](https://www.cisa.gov/secure-our-world/use-strong-passwords), [NIST SP 800-63B](https://pages.nist.gov/800-63-4/sp800-63b.html), [Google: app passwords](https://support.google.com/accounts/answer/185833)
 
 <a id="shared-logins"></a>
 
-### Does each person have their own login, with nothing shared by chat, email or spreadsheet?
+### 2. Does each person have their own login, with nothing shared by chat, email or spreadsheet?
 
-**Do this week** (number 20 in the fix-first order). For: everyone.
+**Do this week** (fix-first number 21). For: everyone.
 
 **Why it matters:** With a shared login you can't tell who did what, and you can't remove one person without changing it for everyone.
 
@@ -107,9 +110,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="twofa-on"></a>
 
-### Is 2FA on, for every person, on your email, domain, money, store, website and code accounts?
+### 3. Is 2FA on, for every person, on your email, domain, money, store, website and code accounts?
 
-**Do today** (number 3 in the fix-first order). For: everyone.
+**Do today** (fix-first number 3). For: everyone.
 
 **Why it matters:** 2FA asks for a second proof after the password, such as a tap on a phone. A stolen password alone is then not enough.
 
@@ -122,22 +125,23 @@ If you run more than one kind, answer the questions for each.
 
 1. Set up your own account first. Save the recovery codes and add a second way to sign in before you do anything else.
 2. Have each person do the same.
-3. Only then make it required for everyone, if the service has that setting.
-4. Google Workspace: Security, Authentication, 2-step verification. Check who has enrolled before you pick an enforcement date.
-5. Microsoft 365: Microsoft Entra admin center, Identity, Overview, Properties, Security defaults.
-6. Shopify: each person turns it on for their own account. Only Shopify Plus stores can require it for everyone.
+3. Before you make it required, list everything that sends or reads email with a mailbox password: store apps, website forms, invoicing tools, scanners and printers. Move each one to a newer sign-in or a separate sending service, and send a test.
+4. Only then make it required for everyone, if the service has that setting.
+5. Google Workspace: Security, Authentication, 2-step verification. Check who has enrolled before you pick a date. If you choose a method that leaves out text messages and calls, people who still use those are locked out on that date.
+6. Microsoft 365: Microsoft Entra admin center, Entra ID, Overview, Properties, Manage security defaults. If the page says Conditional Access is in use, stop and ask your IT person.
+7. Shopify: each person turns it on for their own account. Only Shopify Plus stores can require it for everyone. Then nobody can log in until they've set it up, so warn people first.
 
-**Take care:** Making 2FA required before everyone has set it up can lock people out, including you. Do it when an admin is at their desk to help.
+**Take care:** Making 2FA required too early can lock people out, including you. Do it when an admin is at their desk to help. Microsoft's security defaults also block older mail sign-ins (IMAP, POP3 and SMTP), so a store, form, invoicing tool or printer that sends with a mailbox password stops. List and move each of those first. Never remove Conditional Access policies to follow this step.
 
 **Good proof:** A dated list of accounts and people showing it's on. Never save the codes as proof.
 
-**Sources:** [CISA: Turn on MFA](https://www.cisa.gov/secure-our-world/turn-mfa), [Google Workspace: deploy 2-step verification](https://knowledge.workspace.google.com/admin/security/deploy-2-step-verification), [Microsoft 365: set up multifactor authentication](https://learn.microsoft.com/en-us/microsoft-365/admin/security-and-compliance/set-up-multi-factor-authentication), [Shopify: two-step authentication](https://help.shopify.com/en/manual/your-account/account-security/two-step-authentication), [Shopify Plus: requiring secure sign-in](https://help.shopify.com/en/manual/your-account/users/security/advanced-security-features/requiring-secure-sign-in)
+**Sources:** [CISA: Turn on MFA](https://www.cisa.gov/secure-our-world/turn-mfa), [Google Workspace: deploy 2-step verification](https://knowledge.workspace.google.com/admin/security/deploy-2-step-verification), [Microsoft: security defaults](https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults), [Shopify: two-step authentication](https://help.shopify.com/en/manual/your-account/account-security/two-step-authentication), [Shopify Plus: requiring secure sign-in](https://help.shopify.com/en/manual/your-account/users/security/advanced-security-features/requiring-secure-sign-in)
 
 <a id="twofa-recovery"></a>
 
-### If you lost your phone today, could you still get into your main accounts?
+### 4. If you lost your phone today, could you still get into your main accounts?
 
-**Do today** (number 4 in the fix-first order). For: everyone.
+**Do today** (fix-first number 4). For: everyone.
 
 **Why it matters:** Without recovery codes, 2FA can lock out the owner as well as the thief.
 
@@ -163,9 +167,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="twofa-strong"></a>
 
-### Do your most important accounts use a passkey or security key instead of text message codes?
+### 5. Do your most important accounts use a passkey or security key instead of text message codes?
 
-**Do this week** (number 15 in the fix-first order). For: everyone.
+**Do this week** (fix-first number 16). For: everyone.
 
 **Why it matters:** A fake login page can trick you into typing a code. A passkey or security key only works on the real site. Text messages can also be redirected to a thief's phone.
 
@@ -192,9 +196,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="mailbox-rules"></a>
 
-### Have you checked every mailbox for forwarding, rules and connected apps you don't recognize?
+### 6. Have you checked every mailbox for forwarding, rules and connected apps you don't recognize?
 
-**Do today** (number 2 in the fix-first order). For: everyone.
+**Do today** (fix-first number 2). For: everyone.
 
 **Why it matters:** Someone who gets into a mailbox can set up a hidden copy of your mail, or a rule that hides warnings from you. It can keep working after you change the password.
 
@@ -208,7 +212,7 @@ If you run more than one kind, answer the questions for each.
 **How to fix, in this order:**
 
 1. Take a screenshot first. It's evidence.
-2. If you didn't make the rule, treat the mailbox as broken into. Follow 'Being attacked right now?' in the README.
+2. If you didn't make the rule, treat the mailbox as broken into. Follow 'Being attacked right now?' in the README or at the top of audit.html.
 3. Remove the rule, forwarding address or app.
 4. In Microsoft 365, ask your admin to check for hidden rules and to set outside forwarding to Off. Microsoft says the default setting can behave differently from one organization to another.
 
@@ -220,9 +224,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="call-back"></a>
 
-### Does everyone call a known phone number before paying a new account or changing bank details?
+### 7. Does everyone call a known phone number before paying a new account or changing bank details?
 
-**Do today** (number 5 in the fix-first order). For: everyone.
+**Do today** (fix-first number 5). For: everyone.
 
 **Why it matters:** Thieves send invoices and 'our bank details have changed' emails that look right, sometimes from a real mailbox they broke into.
 
@@ -244,9 +248,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="phishing-settings"></a>
 
-### Are your email service's phishing and spoofing protections on, and does everyone know how to report a bad email?
+### 8. Are your email service's phishing and spoofing protections on, and does everyone know how to report a bad email?
 
-**Do this week** (number 16 in the fix-first order). For: everyone.
+**Do this week** (fix-first number 17). For: everyone.
 
 **Why it matters:** Phishing is a fake message that tries to get a password, a payment or a click. Your email service can catch some of it, but only if the protections are on.
 
@@ -274,9 +278,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="updates"></a>
 
-### Do all computers and phones used for work install updates by themselves?
+### 9. Do all computers and phones used for work install updates by themselves?
 
-**Do today** (number 11 in the fix-first order). For: everyone.
+**Do today** (fix-first number 11). For: everyone.
 
 **Why it matters:** Updates fix known holes. Once a fix is public, attackers know what to look for on machines that don't have it.
 
@@ -299,9 +303,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="encryption-lock"></a>
 
-### Are work computers encrypted, and do they lock by themselves after a few minutes?
+### 10. Are work computers encrypted, and do they lock by themselves after a few minutes?
 
-**Do this week** (number 17 in the fix-first order). For: everyone.
+**Do this week** (fix-first number 18). For: everyone.
 
 **Why it matters:** Without encryption, someone with a stolen laptop can read the files on it without your password.
 
@@ -325,9 +329,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="extensions"></a>
 
-### Do you know every browser extension on your work computers, and have you removed the ones you don't need?
+### 11. Do you know every browser extension on your work computers, and have you removed the ones you don't need?
 
-**Do this week** (number 18 in the fix-first order). For: everyone.
+**Do this week** (fix-first number 19). For: everyone.
 
 **Why it matters:** Many extensions can read and change every page you open, including your email, bank and store admin. An extension can also be sold to a new owner.
 
@@ -350,9 +354,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="paste-commands"></a>
 
-### Does everyone know never to paste a command from a website, pop-up or 'prove you're human' page into their computer?
+### 12. Does everyone know never to paste a command from a website, pop-up or 'prove you're human' page into their computer?
 
-**Do today** (number 10 in the fix-first order). For: everyone.
+**Do today** (fix-first number 10). For: everyone.
 
 **Why it matters:** Fake error messages and fake human checks tell people to paste a command. The person installs the malware themselves, so fewer warnings appear.
 
@@ -375,11 +379,61 @@ If you run more than one kind, answer the questions for each.
 
 ## Secrets
 
+<a id="find-secrets"></a>
+
+### 13. Have you searched your files, shared documents, chats and code for passwords and keys?
+
+**Do today** (fix-first number 9). For: everyone.
+
+**Why it matters:** People paste passwords into notes 'just for now'. Anyone who gets into that folder or chat gets those accounts too.
+
+**How to check:**
+
+- Run scan.py on one project or export folder at a time. It misses some secrets, and it can't read Word, PDF, spreadsheets, images or online documents.
+- In your shared drive and chat app, search for: password, login, api key, secret, token.
+- Look in the downloads folder for exported password lists and delete them once they're safely in the password manager.
+
+**How to fix, in this order:**
+
+1. Put each secret you find in the password manager.
+2. Replace it, in the safe order under 'Replace every password or key that was exposed'.
+3. Then delete the old copy. Check the trash and file history too.
+
+**Take care:** Don't delete the only copy of a working password or key. Save it or replace it first.
+
+**Good proof:** The date, the places you searched and the number of secrets replaced.
+
+**Sources:** [Stripe: check your code and files for keys](https://docs.stripe.com/keys-best-practices)
+
+<a id="ai-and-chat"></a>
+
+### 14. Is there a clear rule about what nobody may paste into chats, documents or AI tools?
+
+**Do this week** (fix-first number 20). For: everyone.
+
+**Why it matters:** Text you paste may be stored, searched or seen by others. With AI tools, it depends on the product, the plan and the settings.
+
+**How to check:**
+
+- Ask the team which AI tools they use for work, and with which account.
+- Read the data page for the exact plan you pay for. 'We don't train on it' and 'we don't store it' are different promises.
+
+**How to fix, in this order:**
+
+1. Write the rule: no passwords, keys, recovery codes, card numbers or customer records in chats, documents or AI tools.
+2. List the AI tools people may use, and use company accounts for them.
+3. Use made-up data when you ask for help with a spreadsheet or an app.
+4. If a secret was pasted somewhere, replace it.
+
+**Good proof:** The written rule and the list of allowed tools, with a date.
+
+**Sources:** [Stripe: don't share keys by chat or email](https://docs.stripe.com/keys)
+
 <a id="replace-leaked"></a>
 
-### Has every password or key that was ever exposed been replaced?
+### 15. Have you replaced every password or key that you know was shared, pasted or leaked?
 
-**Do today** (number 1 in the fix-first order). For: everyone.
+**Do today** (fix-first number 1). For: everyone.
 
 **Why it matters:** Deleting a message, a file or a line of code doesn't take back a secret that someone may have copied. Only replacing it does.
 
@@ -402,65 +456,15 @@ If you run more than one kind, answer the questions for each.
 
 **Sources:** [Stripe: rotate a key safely](https://docs.stripe.com/keys), [Stripe: exposed keys](https://docs.stripe.com/keys-best-practices), [GitHub: removing sensitive data](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
 
-<a id="find-secrets"></a>
-
-### Have you searched your files, shared documents, chats and code for passwords and keys?
-
-**Do today** (number 9 in the fix-first order). For: everyone.
-
-**Why it matters:** People paste passwords into notes 'just for now'. Anyone who gets into that folder or chat gets those accounts too.
-
-**How to check:**
-
-- Run scan.py on one project or export folder at a time. It can't read Word, PDF, spreadsheets, images or online documents.
-- In your shared drive and chat app, search for: password, login, api key, secret, token.
-- Look in the downloads folder for exported password lists and delete them once they're safely in the password manager.
-
-**How to fix, in this order:**
-
-1. Put each secret you find in the password manager.
-2. Replace it, in the safe order under 'Replace every password or key that was exposed'.
-3. Then delete the old copy. Check the trash and file history too.
-
-**Take care:** Don't delete the only copy of a working password or key. Save it or replace it first.
-
-**Good proof:** The date, the places you searched and the number of secrets replaced.
-
-**Sources:** [Stripe: check your code and files for keys](https://docs.stripe.com/keys-best-practices)
-
-<a id="ai-and-chat"></a>
-
-### Is there a clear rule about what nobody may paste into chats, documents or AI tools?
-
-**Do this week** (number 19 in the fix-first order). For: everyone.
-
-**Why it matters:** Text you paste may be stored, searched or seen by others. With AI tools, it depends on the product, the plan and the settings.
-
-**How to check:**
-
-- Ask the team which AI tools they use for work, and with which account.
-- Read the data page for the exact plan you pay for. 'We don't train on it' and 'we don't store it' are different promises.
-
-**How to fix, in this order:**
-
-1. Write the rule: no passwords, keys, recovery codes, card numbers or customer records in chats, documents or AI tools.
-2. List the AI tools people may use, and use company accounts for them.
-3. Use made-up data when you ask for help with a spreadsheet or an app.
-4. If a secret was pasted somewhere, replace it.
-
-**Good proof:** The written rule and the list of allowed tools, with a date.
-
-**Sources:** [Stripe: don't share keys by chat or email](https://docs.stripe.com/keys)
-
 ---
 
 ## Who can get in
 
 <a id="owner-account"></a>
 
-### Do you, and not an agency or freelancer, own the main account for your domain, email, hosting, store and code?
+### 16. Do you, and not an agency or freelancer, own the main account for your domain, email, hosting, store and code?
 
-**Do today** (number 7 in the fix-first order). For: everyone.
+**Do today** (fix-first number 7). For: everyone.
 
 **Why it matters:** Whoever owns the main account can lock you out. The domain matters most, because it controls your website and your email.
 
@@ -474,20 +478,21 @@ If you run more than one kind, answer the questions for each.
 **How to fix, in this order:**
 
 1. Ask for the ownership to be transferred to a business account you control, with 2FA on.
-2. Give the agency or freelancer their own limited login.
-3. Check that you can sign in and that everything works before you remove their old access.
+2. For a domain, the contact details change too. Your domain company may email you to confirm the change. Sign in to its site yourself and confirm it. Without an answer, it can suspend the domain, and your site and email stop.
+3. Give the agency or freelancer their own limited login.
+4. Check that you can sign in and that everything works before you remove their old access.
 
 **Take care:** Don't rush a domain transfer. Write down all its DNS records first, since a lost record can stop your website or email.
 
 **Good proof:** A dated list that names the owner of each account.
 
-**Sources:** [ICANN: what domain owners need to know](https://www.icann.org/en/blogs/details/do-you-have-a-domain-name-heres-what-you-need-to-know-26-3-2018-en)
+**Sources:** [ICANN: what domain owners need to know](https://www.icann.org/en/blogs/details/do-you-have-a-domain-name-heres-what-you-need-to-know-26-3-2018-en), [ICANN: rules for domain companies](https://www.icann.org/resources/pages/approved-with-specs-2013-09-17-en)
 
 <a id="who-has-access"></a>
 
-### Do you know everyone who can get into your main accounts, and does each person have only what they need?
+### 17. Do you know everyone who can get into your main accounts, and does each person have only what they need?
 
-**Do this week** (number 21 in the fix-first order). For: everyone.
+**Do this week** (fix-first number 22). For: everyone.
 
 **Why it matters:** Every admin login is another way in. Old contractors and test users are easy to forget.
 
@@ -515,9 +520,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="domain-lock"></a>
 
-### Is your domain locked against transfers, set to renew by itself and registered with contact details you check?
+### 18. Is your domain locked against transfers, set to renew by itself and registered with contact details you check?
 
-**Do this week** (number 22 in the fix-first order). For: everyone.
+**Do this week** (fix-first number 23). For: everyone.
 
 **Why it matters:** If the domain expires or is stolen, your website and email go with it.
 
@@ -529,14 +534,14 @@ If you run more than one kind, answer the questions for each.
 **How to fix, in this order:**
 
 1. Turn on 2FA, the transfer lock and auto-renew.
-2. Use a contact email that still works if your own domain is down.
-3. Put the renewal date in two calendars.
+2. Use a contact email that doesn't depend on this domain, and check it often. Your domain company may email you to confirm the change. Sign in to its site yourself and confirm it. Without an answer, it can suspend the domain, and your site and email stop.
+3. Keep the saved card up to date, and put the renewal date in two calendars.
 
-**Take care:** Don't change nameservers or DNS records as part of this. You don't need to, and it can take your site and email offline.
+**Take care:** Don't ignore the email that asks you to confirm new contact details, but don't click its link either. And don't change nameservers or DNS records as part of this. You don't need to, and it can take your site and email offline.
 
 **Good proof:** A dated screenshot showing the lock, auto-renew and expiry date.
 
-**Sources:** [ICANN: what domain owners need to know](https://www.icann.org/en/blogs/details/do-you-have-a-domain-name-heres-what-you-need-to-know-26-3-2018-en)
+**Sources:** [ICANN: what domain owners need to know](https://www.icann.org/en/blogs/details/do-you-have-a-domain-name-heres-what-you-need-to-know-26-3-2018-en), [ICANN: rules for domain companies](https://www.icann.org/resources/pages/approved-with-specs-2013-09-17-en), [ICANN: domain renewal](https://www.icann.org/resources/pages/domain-name-renewal-expiration-faqs-2018-12-07-en)
 
 ---
 
@@ -544,9 +549,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="connected-apps"></a>
 
-### Have you reviewed every app, plugin and connection in the last three months, and removed the ones you don't use?
+### 19. Have you reviewed every app, plugin and connection in the last three months, and removed the ones you don't use?
 
-**Do this week** (number 23 in the fix-first order). For: everyone.
+**Do this week** (fix-first number 24). For: everyone.
 
 **Why it matters:** Each one can reach part of your business, even if nobody has used it for a year. If its maker is broken into, your data may go too.
 
@@ -575,9 +580,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="limited-keys"></a>
 
-### Do you have a list of your API keys, each with one job and only the access it needs?
+### 20. Do you have a list of your API keys, each with one job and only the access it needs?
 
-**Do this month** (number 30 in the fix-first order). For: an online store, a no-code app, custom code.
+**Do this month** (fix-first number 31). For: an online store, a no-code app, custom code.
 
 **Why it matters:** An API key is a password that one program uses to talk to another. A full-access key that leaks gives away everything at once.
 
@@ -600,9 +605,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="site-updates"></a>
 
-### If you install your own site updates, are the platform, theme and every plugin up to date?
+### 21. If you install your own site updates, are the platform, theme and every plugin up to date?
 
-**Do this week** (number 14 in the fix-first order). For: an online store, a website.
+**Do this week** (fix-first number 14). For: an online store, a website.
 
 **Why it matters:** Attackers look for sites running old versions with known holes. Some platforms update themselves. With WordPress and similar tools, someone has to make sure it happens.
 
@@ -631,9 +636,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="page-scripts"></a>
 
-### Can you name every script, pixel and widget on your pages, and say why it's there?
+### 22. Can you name every script, pixel and widget on your pages, and say why it's there?
 
-**Do this week** (number 24 in the fix-first order). For: everyone.
+**Do this week** (fix-first number 25). For: everyone.
 
 **Why it matters:** A chat box, an ad pixel or a pop-up is someone else's code running on your page. If that company is broken into, the code may read what your customers type.
 
@@ -658,14 +663,15 @@ If you run more than one kind, answer the questions for each.
 
 <a id="card-details"></a>
 
-### Do customers type card details only into your payment company's own page or form?
+### 23. Do customers type card details only into your payment company's own page or form?
 
-**Do today** (number 12 in the fix-first order). For: an online store, a no-code app, custom code.
+**Do today** (fix-first number 12). For: everyone.
 
 **Why it matters:** If card numbers never pass through your site, forms or inbox, you have far less to protect and far less to lose.
 
 **How to check:**
 
+- If you never take card payments, answer 'doesn't apply'.
 - Pretend to buy something. Is the card box provided by your payment company, or is it a normal form you built?
 - Look for card numbers in emails, chat, form results and order notes.
 
@@ -689,9 +695,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="spf-dkim"></a>
 
-### Are SPF and DKIM set up for every service that sends email from your domain?
+### 24. Are SPF and DKIM set up for every service that sends email from your domain?
 
-**Do this week** (number 25 in the fix-first order). For: everyone.
+**Do this week** (fix-first number 26). For: everyone.
 
 **Why it matters:** SPF lists who may send email for your domain. DKIM adds a signature that shows the email is real. Without them, it's easier to fake your address, and your own email may go to spam.
 
@@ -716,9 +722,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="dmarc"></a>
 
-### Does your DMARC record tell other mail services to block fakes, after you checked that your real email passes?
+### 25. Does your DMARC record tell other mail services to block fakes, after you checked that your real email passes?
 
-**Do this month** (number 29 in the fix-first order). For: everyone.
+**Do this month** (fix-first number 30). For: everyone.
 
 **Why it matters:** DMARC tells other mail services what to do with email that fails both checks. While it's set to 'none', it only sends reports and blocks nothing.
 
@@ -747,9 +753,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="private-data"></a>
 
-### Have you tested that a stranger, or another customer, can't open someone's private data in your app?
+### 26. Have you tested that a stranger, or another customer, can't open someone's private data in your app?
 
-**Do today** (number 8 in the fix-first order). For: a no-code app, custom code.
+**Do today** (fix-first number 8). For: a no-code app, custom code.
 
 **Why it matters:** An app can look private and still hand over another customer's records to anyone who changes a link.
 
@@ -774,11 +780,40 @@ If you run more than one kind, answer the questions for each.
 
 **Sources:** [AI-built app security audit](https://github.com/slashdevhq/ai-built-app-security-audit)
 
+<a id="software-updates"></a>
+
+### 27. Does someone install security updates for the software your app is built on, and do you know the date of the last one?
+
+**Do this week** (fix-first number 15). For: custom code.
+
+**Why it matters:** Your app is built on other people's code: packages, a framework, a database and a server. When a hole in one becomes public, attackers look for apps that haven't updated.
+
+**How to check:**
+
+- Ask whoever looks after the code: when was the last security update for the packages, the framework, the database and the server? 'It works fine' is a no.
+- Ask where alerts about unsafe packages go, and who reads them. GitHub calls these Dependabot alerts, and an admin has to turn them on.
+- If a hosting company runs the servers for you, ask which parts it updates and which are yours.
+
+**How to fix, in this order:**
+
+1. Name one person, and a day each month for updates.
+2. Turn on alerts for unsafe packages.
+3. Make a backup. Update on a test copy first, and try the main tasks: sign in, pay, send an email.
+4. Then update the live app at a quiet time, with a way to go back.
+5. Start with fixes for holes that are already being used in attacks. CISA keeps a public list.
+6. Plan to move off versions that no longer get security fixes.
+
+**Take care:** An update can break your app. Never run it on the live app first, and don't install a brand new version the hour it comes out unless it fixes an urgent hole.
+
+**Good proof:** The date of the last security update for each part, and the name of the person who does it.
+
+**Sources:** [GitHub: Dependabot alerts](https://docs.github.com/en/code-security/dependabot/dependabot-alerts/about-dependabot-alerts), [CISA: known exploited vulnerabilities](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+
 <a id="code-review"></a>
 
-### Has someone who didn't write your code checked its logins, database rules, payments and secret keys?
+### 28. Has someone who didn't write your code checked its logins, database rules, payments and secret keys?
 
-**Do this week** (number 26 in the fix-first order). For: custom code.
+**Do this week** (fix-first number 27). For: custom code.
 
 **Why it matters:** Code that works can still be unsafe. The person or AI that wrote it can miss the same thing twice.
 
@@ -802,9 +837,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="automations"></a>
 
-### Do your automations and AI agents need a person's OK before they pay, refund, delete or email many people?
+### 29. Do your automations and AI agents need a person's OK before they pay, refund, delete or email many people?
 
-**Do this week** (number 27 in the fix-first order). For: an online store, a no-code app, custom code.
+**Do this week** (fix-first number 28). For: an online store, a no-code app, custom code.
 
 **Why it matters:** An automation repeats a mistake very fast. An AI agent can also be steered by text inside an email, a web page or a file it reads.
 
@@ -831,9 +866,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="leavers"></a>
 
-### When someone leaves, do you close all their access the same day, using a checklist?
+### 30. When someone leaves, do you close all their access the same day, using a checklist?
 
-**Do this week** (number 28 in the fix-first order). For: everyone.
+**Do this week** (fix-first number 29). For: everyone.
 
 **Why it matters:** Former staff, freelancers and agencies often keep working logins for months, simply because nobody looked.
 
@@ -862,9 +897,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="backup-copy"></a>
 
-### Is there a recent copy of everything you couldn't rebuild, kept in a separate account?
+### 31. Is there a recent copy of everything you couldn't rebuild, kept in a separate account?
 
-**Do this week** (number 13 in the fix-first order). For: everyone.
+**Do this week** (fix-first number 13). For: everyone.
 
 **Why it matters:** If your only backup sits inside the same account, one thief or one mistake can delete both.
 
@@ -893,9 +928,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="restore-test"></a>
 
-### Have you restored a backup in the last year and checked that the result works?
+### 32. Have you restored a backup in the last year and checked that the result works?
 
-**Do this month** (number 31 in the fix-first order). For: everyone.
+**Do this month** (fix-first number 32). For: everyone.
 
 **Why it matters:** A backup you've never restored is a guess. It may be empty, incomplete or too slow to help.
 
@@ -922,9 +957,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="bad-day-plan"></a>
 
-### Is there a one-page plan for a bad day that you can open without your email or laptop?
+### 33. Is there a one-page plan for a bad day that you can open without your email or laptop?
 
-**Do this month** (number 32 in the fix-first order). For: everyone.
+**Do this month** (fix-first number 33). For: everyone.
 
 **Why it matters:** People make costly mistakes when they're scared. A short plan tells them who to call and what not to touch.
 
@@ -948,9 +983,9 @@ If you run more than one kind, answer the questions for each.
 
 <a id="alerts"></a>
 
-### Would someone notice a strange sign-in, a new admin or a changed payout account the same day?
+### 34. Would someone notice a strange sign-in, a new admin or a changed payout account the same day?
 
-**Do this month** (number 33 in the fix-first order). For: everyone.
+**Do this month** (fix-first number 34). For: everyone.
 
 **Why it matters:** The longer someone is inside, the more they can take. A warning that goes to an unread inbox doesn't help.
 

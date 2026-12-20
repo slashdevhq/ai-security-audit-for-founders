@@ -1,12 +1,15 @@
 import io
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import time
+import unicodedata
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 HERE = Path(__file__).resolve().parent
@@ -95,6 +98,34 @@ class NeverPrintsTheSecret(Folder):
         self.hidden(KEY, output)
         self.assertNotIn("Maple42Tree", output)
 
+    def test_names_with_a_password_in_them(self):
+        secret = "Harbour"
+        names = ["pw X.docx", "bank pass X.docx", "Passwort X.pdf", "contraseña X.txt", unicodedata.normalize("NFD", "contraseña X.txt"),
+                 "senha X.txt", "mot de passe X.docx", "mot_de_passe_X.txt", "kennwort-X", "login sam X.docx", "password reset X.docx",
+                 "password reset X42.docx", "password.X", "passwordX.txt", "API keys X9.txt", "secret X.md", "passwords/X.txt",
+                 "my passwords/bank/X.docx", "pw X/photo.png"]
+        for name in names:
+            with self.subTest(name):
+                self.assertNotIn(secret, scan.safe_name(name.replace("X", secret).split("/")))
+        self.put("passwords/" + secret + ".txt", "password: " + "Maple" + "Tree42!")
+        code, output = run(self.root)
+        self.assertEqual(code, 1)
+        self.assertIn("passwords/[name hidden", output)
+        self.assertNotIn(secret, output)
+
+    def test_ordinary_names_are_shown(self):
+        for name in ("password-reset.html", "resetPassword.ts", "PasswordInput.tsx", "passwords.txt", "login-page.html", "keyboard2.js",
+                     "passport 2.pdf", "secretary notes.txt", "compass.md", "tokenizer3.py"):
+            self.assertEqual(scan.safe_name((name,)), name)
+
+    def test_a_screen_without_every_letter(self):
+        self.put("contrase\u00f1as \u65e5\u672c.txt", "password: " + "Maple" + "Tree42!")
+        self.put("\u65e5\u672c.pdf", "x")
+        result = subprocess.run([sys.executable, str(HERE.parent / "scan.py"), str(self.root)], capture_output=True,
+                                env={**os.environ, "PYTHONIOENCODING": "ascii:strict"})
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn(b"NOT READ (1)", result.stdout)
+
     def test_odd_characters_in_names_cannot_change_the_screen(self):
         self.put("a\x1b[2Kb\nc.txt", KEY)
         self.assertNotIn("\x1b", run(self.root)[1])
@@ -163,6 +194,46 @@ class StaysInTheFolder(Folder):
                     self.assertIn("home folder", output)
             self.assertEqual(run(project)[0], 0)
 
+    @unittest.skipUnless(os.path.isdir(scan.MAC_DATA + "/Users"), "only on a Mac")
+    def test_refuses_the_second_way_to_the_home_folder(self):
+        home = os.path.realpath(os.path.expanduser("~"))
+        for folder in ("/System", "/System/Volumes", scan.MAC_DATA, scan.MAC_DATA + "/Users", scan.MAC_DATA + home):
+            self.assertIn("home folder", scan.check_folder(folder) or "", folder)  # only asks, never scans
+
+    def test_files_are_only_opened_for_reading(self):
+        self.put("notes.txt", KEY).chmod(0o400)
+        real, seen = os.open, []
+        with mock.patch.object(scan.os, "open", side_effect=lambda path, flags, *a, **k: seen.append(flags) or real(path, flags, *a, **k)):
+            self.assertIn("notes.txt:1", run(self.root)[1])
+        self.assertTrue(seen)
+        for flags in seen:
+            self.assertFalse(flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND))
+
+    def test_cloud_files_are_never_opened(self):
+        self.put("cloud.txt", KEY)
+        self.put("ok.txt", "hello")
+        real = os.lstat
+        for flag in ({"st_flags": 0x40000000}, {"st_file_attributes": 0x400000}, {"st_file_attributes": 0x1000}):
+            def lstat(path, *args, **kwargs):
+                info = real(path, *args, **kwargs)
+                return SimpleNamespace(st_mode=info.st_mode, st_size=info.st_size, **flag) if str(path).endswith("cloud.txt") else info
+            with mock.patch.object(scan.os, "lstat", side_effect=lstat):
+                code, output = run(self.root)
+            self.assertEqual(code, 0)
+            self.assertIn("cloud file that isn't on this computer (1): cloud.txt", output)
+
+    def test_a_file_that_disappears_is_listed(self):
+        self.put("gone.txt", KEY)
+        self.put("ok.txt", "hello")
+        real = os.lstat
+
+        def lstat(path, *args, **kwargs):
+            if str(path).endswith("gone.txt"):
+                raise FileNotFoundError(KEY)
+            return real(path, *args, **kwargs)
+        with mock.patch.object(scan.os, "lstat", side_effect=lstat):
+            self.assertIn("could not be opened (1): gone.txt", run(self.root)[1])
+
     def test_needs_a_folder(self):
         self.assertEqual(run()[0], 2)
         self.assertEqual(run(self.put("a.txt", "x"))[0], 2)
@@ -180,7 +251,7 @@ class StaysInTheFolder(Folder):
         self.assertEqual(before, state())
         source = (HERE.parent / "scan.py").read_text(encoding="utf-8")
         imports = set(re.findall(r"^(?:import|from) (\w+)", source, re.M))
-        self.assertEqual(imports, {"argparse", "base64", "bisect", "csv", "json", "os", "re", "stat", "sys", "collections"})
+        self.assertEqual(imports, {"argparse", "base64", "bisect", "csv", "json", "os", "re", "stat", "sys", "collections", "unicodedata"})
 
 
 class HonestAboutLimits(Folder):
@@ -242,6 +313,13 @@ class HonestAboutLimits(Folder):
         self.assertEqual(code, 1)
         self.assertIn("Password manager file", output)
         self.assertIn("Table with a password column", output)
+
+    def test_password_columns_with_other_names(self):
+        for text in ("name,Passwords\nShop,harbour\n", "name;Passcode\nShop;harbour\n", "sep=,\nname,password\nShop,harbour\n",
+                     '"sep=;"\nname;PIN\nShop;harbour\n'):
+            with self.subTest(text):
+                self.put("export.csv", text)
+                self.assertIn("Table with a password column", run(self.root)[1])
 
     def test_an_empty_password_column_is_fine(self):
         self.put("export.csv", "name,password\nShop,\n")

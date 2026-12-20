@@ -10,6 +10,7 @@ Print this page. Keep one copy at work and one at home. Test it once a year.
 
 Use a phone or computer you trust. Start with the step that fits, then go down the list.
 
+<!-- first hour -->
 1. **Money sent?** Call the bank now, on the number from your card or statement. Ask for a recall or reversal.
 2. **A computer acting strangely?** Take it off the internet and leave it on. Don't sign in to anything from it.
 3. **Take back email first.** Change the password and sign out other devices. Remove devices, sign-in methods, app passwords, forwarding, rules and connected apps you don't know. Take a screenshot of each before you remove it.
@@ -17,6 +18,7 @@ Use a phone or computer you trust. Start with the step that fits, then go down t
 5. **Key or password leaked?** If someone is using it, switch it off now, even if something stops working. If not: make a new one, put it in place, test, then switch the old one off.
 6. **Write down** what you saw, when, and what you did. Don't delete or reinstall anything yet.
 7. **Call the insurer and a lawyer** before you write to customers. You may have to tell people by a deadline.
+<!-- /first hour -->
 
 **Talk by phone.** The thief may be reading your email and chat. **Don't** pay a ransom, write to customers or wipe a computer before you've talked to the insurer and lawyer.
 

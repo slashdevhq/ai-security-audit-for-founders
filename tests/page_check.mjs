@@ -90,7 +90,7 @@ try {
       await pick([type]);
       const mine = data.questions.filter((q) => q.applies.includes(type));
       const asked = await run("return [...document.querySelectorAll('.question input[value=yes]')].map((i) => i.name)");
-      check(`${width} ${type}: asks the right questions`, same([...asked].sort(), mine.map((q) => q.id).sort()));
+      check(`${width} ${type}: asks the right questions, in the asking order`, same(asked, [...mine].sort((a, b) => a.ask - b.ask).map((q) => q.id)));
       let groups = await list();
       check(`${width} ${type}: unanswered is never a pass`, groups["Not answered yet"]?.length === mine.length && !groups["You said yes"]);
 
@@ -111,6 +111,12 @@ try {
       }
       check(`${width} ${type}: questions not asked are listed`, (groups["Not asked, because of what you picked"] || []).length === data.questions.length - mine.length);
       const said = await run("return document.getElementById('list').innerText");
+      const shown = await run("return Object.fromEntries([...document.querySelectorAll('#list .item')].map((i) => [i.querySelector('h4').textContent, i.textContent]))");
+      check(`${width} ${type}: shows every "take care"`, open_.every((q) => !q.careful || shown[q.action].includes("Take care: " + q.careful)));
+      check(`${width} ${type}: shows every note for this type`, open_.every((q) => !q.byType?.[type] || shown[q.action].includes(q.byType[type])));
+      check(`${width} ${type}: every fix and proof is there`, open_.every((q) => [...q.fix, q.proof].every((text) => shown[q.action].includes(text))));
+      check(`${width} ${type}: says unanswered is open`, said.includes("Treat these as open. No answer is not a yes."));
+      check(`${width} ${type}: says nobody checked a yes`, said.includes("Nobody has checked these."));
       check(`${width} ${type}: says how to check first`, open_.every((q) => said.includes(q.check[0]) === Boolean(q.checkFirst || given[q.id] === "unsure")));
       check(`${width} ${type}: gives no score`, !/score|\d+ ?%|you're secure[^.]*!|all clear|passed/i.test(said));
       check(`${width} ${type}: says it proves nothing`, said.includes("doesn't prove that you're secure"));
@@ -124,6 +130,25 @@ try {
         await shot(`store-list-${width}.png`, false);
       }
     }
+
+    // Everything on the list at once, with a very long word in each line.
+    await open(width);
+    await pick(Object.keys(data.types));
+    for (const value of ["no", "unsure"]) {
+      await run(`for (const i of document.querySelectorAll('input[value=${value}]')) i.click();`);
+      check(`${width}: a full "${value}" list fits`, (await overflow()) <= 0, `${await overflow()} px too wide`);
+      const shown = await run("return Object.fromEntries([...document.querySelectorAll('#list .item')].map((i) => [i.querySelector('h4').textContent, i.textContent]))");
+      check(`${width}: a full "${value}" list has every warning and note`, data.questions.every((q) => [q.careful && "Take care: " + q.careful, ...Object.values(q.byType || {})].filter(Boolean).every((text) => shown[q.action].includes(text))));
+    }
+    await run("for (const n of document.querySelectorAll('#list h4, #list p, #list li, .question legend, summary')) n.append(' ' + 'w'.repeat(120));");
+    check(`${width}: very long words fit`, (await overflow()) <= 0, `${await overflow()} px too wide`);
+
+    // The emergency steps are on the page.
+    await open(width);
+    const urgent = await run("const d = document.querySelector('.urgent'); d.open = true; return d.innerText");
+    check(`${width}: has the first hour`, data.firstHour.every((step) => urgent.includes(step.title) && urgent.includes(step.text)));
+    check(`${width}: first hour fits`, (await overflow()) <= 0);
+    await shot(`urgent-${width}.png`, false);
 
     // Changing what you run keeps your answers.
     await open(width);
@@ -146,7 +171,7 @@ try {
     await send("Input.dispatchKeyEvent", { type: text ? "keyDown" : "rawKeyDown", key: name, code: name === " " ? "Space" : name, windowsVirtualKeyCode: code, text });
     await send("Input.dispatchKeyEvent", { type: "keyUp", key: name, code: name === " " ? "Space" : name, windowsVirtualKeyCode: code });
   };
-  for (let i = 0; i < 2; i += 1) await key("Tab", 9);
+  for (let i = 0; i < 3; i += 1) await key("Tab", 9); // the emergency steps, the list link, then the first choice
   check("keyboard: Tab reaches the first choice", (await run("return document.activeElement.value")) === "store");
   await key(" ", 32, " ");
   check("keyboard: Space picks it", (await run("return document.querySelectorAll('.question').length")) > 0);
