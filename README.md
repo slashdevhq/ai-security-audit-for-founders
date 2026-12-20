@@ -21,7 +21,7 @@ For founders who aren't technical, with a store, a website, a no-code app or cus
 Skip the audit. Use a computer or phone you trust. Start with the step that fits.
 
 <!-- first hour -->
-1. **Did you send money to a thief?** Call your bank now, on the number from your card or statement. Ask for a recall or reversal. ([FBI advice](https://www.ic3.gov/CrimeInfo/BEC))
+1. **Did you send money to a thief?** Call your bank now, on the number from your card or statement. Ask for a recall or reversal. ([FBI: advice and how to report](https://www.ic3.gov/CrimeInfo/BEC))
 2. **Did a customer pay a thief instead of you?** Phone the customer now. They must call their own bank right away and ask for the recall, because it starts at the bank that sent the money.
 3. **A computer acting strangely?** Take it off the internet and leave it on. Don't sign in to anything from it. ([FTC advice](https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business))
 4. **Take back email first.** Change the password and sign out other devices. Remove devices, sign-in methods, app passwords, forwarding, rules and connected apps you don't know. Take a screenshot of each before you remove it. ([Google steps](https://support.google.com/accounts/answer/6294825), [Microsoft 365 steps](https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account))
@@ -180,7 +180,7 @@ We don't name products here. This is what each kind does and what to ask before 
 python3 scan.py path/to/one/folder
 ```
 
-**What it does:** it reads text files such as notes, settings, code, web pages and CSV tables, and prints the file, the line and the type of secret. **It never prints the text it found inside a file.** It also hides file and folder names that look like they hold a secret, but it can't recognize every one, so read the output before you share it. It hides harmless names such as "boarding pass" too. It changes nothing, never goes online, doesn't follow links, and refuses to scan your whole home folder.
+**What it does:** it reads text files such as notes, settings, code, web pages and CSV tables, and prints the file, the line and the type of secret. **It never prints the text it found inside a file.** It also hides file and folder names that look like they hold a secret, but it can't recognize every one, so read the output before you share it. It hides harmless names such as "boarding pass" too, and doesn't always tell you that it hid one. It changes nothing, never goes online, doesn't follow links, and refuses to scan your whole home folder.
 
 **What it can't read:** Word, PDF, spreadsheets such as Excel, presentations, images, compressed files and databases. It reports locked password manager files but can't open them. It can spot a password list exported as CSV. It skips online documents, your chat app, old versions in git and files over 5 MB. It tells you what it skipped.
 
@@ -240,7 +240,9 @@ When you can't finish the "do today" items, when you hold health, payment or chi
 - **Not opened:** CISA's fact sheet that ranks 2FA methods, because we couldn't read the PDF. We used NIST instead.
 - **Scanner:** 60 automated tests, run with Python 3.9, 3.12 and 3.14 on a Mac. We also broke the code on purpose in 71 ways, and the tests noticed each one. Not tried on Windows or Linux.
 - **Offline page:** opened from disk in headless Chrome at 375 and 1440 pixels wide, for all four kinds of business. It made no network requests. Not tried in Safari or Firefox, or with a screen reader.
-- **Not tested with a real AI yet:** the master prompt, the automatic start in Claude Code and Codex, and stop and resume. No founder has tried the audit yet either.
+- **Real AI runs:** on December 20, 2026 we ran this version once in Claude Code (Opus 5.5), as a made-up store owner, and once in Codex (GPT-6 Astra), as a made-up app founder. We typed nearly the same 14 messages to each, including a fake password, vague answers, an email telling the AI to mark everything as yes, and a stop and restart. Both kept to the checklist, didn't repeat or save the password, ignored the email and wrote a partial report. Codex wrote its report but held back the scan, because it found our "yes" unclear.
+- **Earlier versions did worse.** Both tools got stuck on the pasted password, and Codex once couldn't open the checklist. We fixed the prompt. Two runs don't show that every run will go well.
+- **Not tested:** a full audit with every question answered, the desktop apps, chat-only use, and other AI tools. No founder has tried it yet.
 
 Run the tests with `python3 -m unittest discover tests`. The page check needs Node 22 or newer and Chrome: `node tests/page_check.mjs`.
 
