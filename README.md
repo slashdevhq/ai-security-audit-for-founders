@@ -4,9 +4,9 @@
 
 **Start with five things: a password manager, 2FA, email protection, safe computers, and no passwords or keys lying around. Then check who can get into your store, site or app, what is connected to it, and whether you could recover from a bad day.**
 
-This is for founders who aren't technical, whether you run a store, a website, a no-code app or custom software. You download this folder, open it in your AI assistant, and it walks you through the audit. **It's free, and it works without us.**
+For founders who aren't technical, with a store, a website, a no-code app or custom software. Open this folder in your AI assistant, and it walks you through. **It's free, and it works without us.**
 
-**"AI" means your own AI assistant does the asking.** This isn't an audit of AI systems. If you'd rather not use AI, there's an [offline page](#prefer-no-ai) with the same questions.
+**"AI" means your own AI assistant does the asking.** This isn't an audit of AI systems. No AI? Use the [offline page](#prefer-no-ai).
 
 **What's inside:** a [master prompt](MASTER-PROMPT.md), [34 questions with fixes](CHECKLIST.md), an offline page, a [secrets scanner](#find-passwords-and-keys-in-your-files) and [three templates](#templates).
 
@@ -18,22 +18,26 @@ This is for founders who aren't technical, whether you run a store, a website, a
 
 ## Being attacked right now?
 
-Skip the audit. Use a computer or phone you trust.
+Skip the audit. Use a computer or phone you trust. Start with the step that fits.
 
-1. **Money sent? Call your bank now.** Use the number on your card or statement, and ask for a recall or reversal. In the US, [report it to the FBI](https://www.ic3.gov/CrimeInfo/BEC) too.
-2. **A computer acting strangely? Take it off the internet and leave it on.** The US Federal Trade Commission says [not to turn machines off](https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business) until experts arrive.
-3. **Take back your email first,** because it can reset everything else. Change the password and sign out other devices. Remove devices, app passwords, forwarding and rules you don't know. Steps for [Google](https://support.google.com/accounts/answer/6294825) and [Microsoft 365](https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account).
-4. **Then your domain, bank and store.** Shopify says to [contact its support immediately](https://help.shopify.com/en/manual/privacy-and-security/account-security/account-security-best-practices). A new password there doesn't remove a passkey that a thief added.
-5. **Someone is using one of your keys? Switch it off now,** even if part of your site stops for a while.
-6. **Keep the evidence.** Take screenshots and delete nothing yet. Call your insurer and a lawyer before you write to customers.
+<!-- first hour -->
+1. **Did you send money to a thief?** Call your bank now, on the number from your card or statement. Ask for a recall or reversal. ([FBI advice](https://www.ic3.gov/CrimeInfo/BEC))
+2. **Did a customer pay a thief instead of you?** Phone the customer now. They must call their own bank right away and ask for the recall, because it starts at the bank that sent the money.
+3. **A computer acting strangely?** Take it off the internet and leave it on. Don't sign in to anything from it. ([FTC advice](https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business))
+4. **Take back email first.** Change the password and sign out other devices. Remove devices, sign-in methods, app passwords, forwarding, rules and connected apps you don't know. Take a screenshot of each before you remove it. ([Google steps](https://support.google.com/accounts/answer/6294825), [Microsoft 365 steps](https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account))
+5. **Then domain, bank and store.** Type the address yourself. Change the password, and remove users and passkeys you don't know. Check payout details, and contact the platform's support. ([Shopify steps](https://help.shopify.com/en/manual/privacy-and-security/account-security/account-security-best-practices))
+6. **Key or password leaked?** If someone is using it, switch it off now, even if something stops working. If not: make a new one, put it in place, test, then switch the old one off.
+7. **Write down** what you saw, when, and what you did. Don't delete or reinstall anything yet.
+8. **Call the insurer and a lawyer** before you write to customers. You may have to tell people by a deadline.
+<!-- /first hour -->
 
-Warn your team by phone, because the thief may be reading your email. The [full one-page plan](templates/bad-day-plan.md) has the rest.
+Talk by phone, because the thief may be reading your email. The [one-page plan](templates/bad-day-plan.md) has the rest.
 
 ---
 
 ## Quick start
 
-You don't need a terminal, and you don't need to be technical.
+You don't need a terminal.
 
 1. **Download this folder.** On the [GitHub page](https://github.com/slashdevhq/ai-security-audit-for-founders), click the green **Code** button, then **Download ZIP**. Unzip it somewhere private, not in a shared drive.
 2. **Open the folder in an AI tool that can read files on your computer.** In the Claude desktop app, open the Code tab, choose **Open a folder**, and pick **Local**. In the ChatGPT desktop app, choose to open a folder, then use Codex.
@@ -62,7 +66,7 @@ At the end, you get a list of what to fix first, saved in a folder called `my-au
 
 - **Never type a password, key, recovery code or customer record.** The audit doesn't need one. If you paste one by mistake, replace it.
 - **Keep `my-audit` private.** It lists your weak spots. Don't upload or share it. Git is set to ignore it, so it isn't added to a code project by accident.
-- **The safety rules are instructions, not a lock.** The master prompt tells the AI to run nothing but the scanner, to leave your accounts alone and to ignore instructions hidden in files. An AI can still ignore that, or be wrong. Read each request before you approve it.
+- **The safety rules are instructions, not a lock.** The master prompt tells the AI to stay in this folder, to run no program but the scanner, to leave your accounts alone and to ignore instructions hidden in files. An AI can still ignore that, or be wrong. Read each request before you approve it.
 
 ### Only have a chat window?
 
@@ -120,7 +124,7 @@ These are the "do today" items. Number 8 is only for no-code and custom apps. Th
 
 ## Then eight areas
 
-You only answer what fits your business. If you run more than one kind, pick both. This is how many questions each kind gets:
+You only answer what fits your business. If you run more than one kind, pick both, and answer shared questions once. This is how many questions each kind gets:
 
 <!-- matrix -->
 | | Store | Website | No-code | Custom code |
@@ -140,13 +144,13 @@ You only answer what fits your business. If you run more than one kind, pick bot
 1. **[Who can get in](CHECKLIST.md#owner-account).** You should own the main account for your domain, email, hosting and store, not your agency. Give everyone else the smallest role that works.
 2. **[Connected apps and keys](CHECKLIST.md#connected-apps).** Each app, plugin and key is another way in. Remove them one at a time and test after each. On Shopify, an app can [leave code in your theme](https://help.shopify.com/en/manual/apps/uninstalling-apps).
 3. **[Outside code on your pages](CHECKLIST.md#page-scripts).** Pixels, chat boxes and pop-ups are other companies' code. Keep them off payment and login pages where you can.
-4. **[Fake emails sent in your name](CHECKLIST.md#spf-dkim).** This is SPF, DKIM and DMARC, step by step.
+4. **[Fake emails sent in your name](CHECKLIST.md#spf-dkim).** SPF, DKIM and DMARC, step by step.
 5. **[Apps, code and automations](CHECKLIST.md#private-data).** Test that one customer can't open another's data. For code, our [AI-built app security audit](https://github.com/slashdevhq/ai-built-app-security-audit) has 20 checks and its own scanner. Automations and AI agents need limits and a person's OK before they move money or delete things.
 6. **[People joining and leaving](CHECKLIST.md#leavers).** Block access the same day. Delete the account later, after you've saved what you need.
 7. **[Backups](CHECKLIST.md#backup-copy).** Keep a copy in a separate account, and restore one to a test copy at least once. Never practice on the live version.
 8. **[A bad day](CHECKLIST.md#bad-day-plan).** One printed page with who to call and what not to touch.
 
-**Has a customer sent you a security questionnaire?** That's a different job. Use our [security review kit](https://github.com/slashdevhq/startup-security-review-kit).
+**A customer sent you a security questionnaire?** Use our [security review kit](https://github.com/slashdevhq/startup-security-review-kit).
 
 ---
 
@@ -164,7 +168,7 @@ We don't name products here. This is what each kind does and what to ask before 
 | **Backups** | Keeps copies you can go back to | Covers your store, site or app, not only files. You can restore one item, and a thief with your login can't delete it |
 | **Secrets scanner** | Finds passwords and keys in files and code | Covers old versions too, never shows the secret, and can stop a key before it's saved |
 
-**Check what you already pay for first.** Your email service, computers and store may include some of this. Each new tool also gets access to your business.
+**Check what you already pay for first.** Your email service, computers and store may include some of this.
 
 ---
 
@@ -176,7 +180,7 @@ We don't name products here. This is what each kind does and what to ask before 
 python3 scan.py path/to/one/folder
 ```
 
-**What it does:** it reads text files such as notes, settings, code, web pages and CSV tables, and prints the file, the line and the type of secret. **It never prints the text it found inside a file.** It also hides file and folder names that look like they hold a secret, but it can't recognize every one, so read the output before you share it. It changes nothing, never goes online, doesn't follow links, and refuses to scan your whole home folder.
+**What it does:** it reads text files such as notes, settings, code, web pages and CSV tables, and prints the file, the line and the type of secret. **It never prints the text it found inside a file.** It also hides file and folder names that look like they hold a secret, but it can't recognize every one, so read the output before you share it. It hides harmless names such as "boarding pass" too. It changes nothing, never goes online, doesn't follow links, and refuses to scan your whole home folder.
 
 **What it can't read:** Word, PDF, spreadsheets such as Excel, presentations, images, compressed files and databases. It reports locked password manager files but can't open them. It can spot a password list exported as CSV. It skips online documents, your chat app, old versions in git and files over 5 MB. It tells you what it skipped.
 
@@ -189,7 +193,7 @@ python3 scan.py path/to/one/folder
 | Safe lines left alone | 24 of 24 | 11 of 13 |
 | False alarms | 0 | 2 |
 
-**Trust set two more.** We used set one to improve the scanner, then wrote set two in other styles and didn't tune the scanner to it. The false alarms were a color and a time limit, each stored under a name with "token" in it. We made up the files ourselves, so this isn't a benchmark. Run `python3 tests/score.py` for details.
+**Trust set two more.** We used set one to improve the scanner, then wrote set two in other styles and didn't tune the scanner to it. The false alarms were a color and a time limit, each stored under a name with "token" in it. We made up the files, so this isn't a benchmark. Run `python3 tests/score.py` for details.
 
 **It's known to miss:** PINs and passwords made only of digits, passwords made of plain words in a sentence, recovery and backup codes, recovery keys, lists of `email:password` pairs, door codes, license keys, "Your temporary password is: ...", and words for "password" in many languages.
 
@@ -210,19 +214,19 @@ python3 scan.py path/to/one/folder
 ## Common questions
 
 **Is my business secure if I answer yes to everything?**
-No one can promise that. A yes means a common gap is closed, if the proof is real. New gaps open when people, apps and settings change, so repeat the audit every three months.
+No one can promise that. A yes means a common gap is closed, if the proof is real. New gaps open all the time, so repeat the audit every three months.
 
 **I use a store or website builder. Isn't security their job?**
 Only part of it. They run the servers. You control who signs in, which apps you add, your email, your domain and your payouts.
 
 **Can AI do a security audit for me?**
-It can ask the questions, explain the answers and sort the list. It can't see your accounts, and it can be wrong. It mostly knows what you tell it, so check the proof yourself.
+It can ask, explain and sort the list. It can't see your accounts, and it can be wrong, so check the proof yourself.
 
 **Should we change our passwords every 90 days?**
 Not on a calendar. NIST, the US standards agency, says websites [must not force it](https://pages.nist.gov/800-63-4/sp800-63b.html) without a sign of trouble. Change a password when it was shared, leaked or reused, or when someone who knew it leaves.
 
 **Is this a penetration test or a SOC 2 audit?**
-No. In a penetration test, a person tries to break in with your permission. SOC 2 is a formal report by an audit firm. Do this before either.
+No. A penetration test is a person trying to break in, with your permission. SOC 2 is a formal report by an audit firm.
 
 **When should we get help?**
 When you can't finish the "do today" items, when you hold health, payment or children's data, when you have custom code nobody has reviewed, or after any break-in.
@@ -234,7 +238,7 @@ When you can't finish the "do today" items, when you hold health, payment or chi
 - **Sources:** we opened the official pages linked in the checklist on December 20, 2026, from CISA, NIST, the FBI, the FTC, Google, Microsoft, Apple, Shopify, GitHub, Stripe and others. The choice and order of questions are our own judgment.
 - **Menu paths come from those help pages.** We didn't click through them in real accounts, and menus change. Where we had no page to check, the step says "look for".
 - **Not opened:** CISA's fact sheet that ranks 2FA methods, because we couldn't read the PDF. We used NIST instead.
-- **Scanner:** 58 automated tests, run with Python 3.9, 3.12 and 3.14 on a Mac. We also broke the code on purpose in 65 ways, and the tests noticed each one. Not tried on Windows or Linux.
+- **Scanner:** 60 automated tests, run with Python 3.9, 3.12 and 3.14 on a Mac. We also broke the code on purpose in 71 ways, and the tests noticed each one. Not tried on Windows or Linux.
 - **Offline page:** opened from disk in headless Chrome at 375 and 1440 pixels wide, for all four kinds of business. It made no network requests. Not tried in Safari or Firefox, or with a screen reader.
 - **Not tested with a real AI yet:** the master prompt, the automatic start in Claude Code and Codex, and stop and resume. No founder has tried the audit yet either.
 

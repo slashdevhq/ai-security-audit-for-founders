@@ -14,7 +14,7 @@ Open an issue with a **made-up** example in the same style.
 
 ## Changing the files yourself
 
-1. The questions live in `data/questions.json`. Don't edit `CHECKLIST.md`, `audit.html` or the two lists in `README.md` by hand. The page's layout is in `src/audit.template.html`.
+1. The questions live in `data/questions.json`. Don't edit `CHECKLIST.md`, `audit.html` or the three lists in `README.md` by hand. The page's layout is in `src/audit.template.html`.
 2. Run `python3 build.py` to rebuild everything.
 3. Instructions for AI tools go in `MASTER-PROMPT.md` only. `AGENTS.md` and `CLAUDE.md` just point to it.
 4. Run the tests:

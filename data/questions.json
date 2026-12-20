@@ -105,20 +105,52 @@
   ],
   "firstHour": [
     {
-      "title": "Money sent?",
-      "text": "Call the bank now, on the number from your card or statement. Ask for a recall or reversal."
+      "title": "Did you send money to a thief?",
+      "text": "Call your bank now, on the number from your card or statement. Ask for a recall or reversal.",
+      "sources": [
+        {
+          "title": "FBI advice",
+          "url": "https://www.ic3.gov/CrimeInfo/BEC"
+        }
+      ]
+    },
+    {
+      "title": "Did a customer pay a thief instead of you?",
+      "text": "Phone the customer now. They must call their own bank right away and ask for the recall, because it starts at the bank that sent the money."
     },
     {
       "title": "A computer acting strangely?",
-      "text": "Take it off the internet and leave it on. Don't sign in to anything from it."
+      "text": "Take it off the internet and leave it on. Don't sign in to anything from it.",
+      "sources": [
+        {
+          "title": "FTC advice",
+          "url": "https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business"
+        }
+      ]
     },
     {
       "title": "Take back email first.",
-      "text": "Change the password and sign out other devices. Remove devices, sign-in methods, app passwords, forwarding, rules and connected apps you don't know. Take a screenshot of each before you remove it."
+      "text": "Change the password and sign out other devices. Remove devices, sign-in methods, app passwords, forwarding, rules and connected apps you don't know. Take a screenshot of each before you remove it.",
+      "sources": [
+        {
+          "title": "Google steps",
+          "url": "https://support.google.com/accounts/answer/6294825"
+        },
+        {
+          "title": "Microsoft 365 steps",
+          "url": "https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account"
+        }
+      ]
     },
     {
       "title": "Then domain, bank and store.",
-      "text": "Type the address yourself. Change the password, remove unknown users and passkeys, check payout details, and contact the platform's support."
+      "text": "Type the address yourself. Change the password, and remove users and passkeys you don't know. Check payout details, and contact the platform's support.",
+      "sources": [
+        {
+          "title": "Shopify steps",
+          "url": "https://help.shopify.com/en/manual/privacy-and-security/account-security/account-security-best-practices"
+        }
+      ]
     },
     {
       "title": "Key or password leaked?",
@@ -234,9 +266,9 @@
         "Have each person do the same.",
         "Before you make it required, list everything that sends or reads email with a mailbox password: store apps, website forms, invoicing tools, scanners and printers. Move each one to a newer sign-in or a separate sending service, and send a test.",
         "Only then make it required for everyone, if the service has that setting.",
-        "Google Workspace: Security, Authentication, 2-step verification. Check who has enrolled before you pick a date. If you choose a method that leaves out text messages and calls, people who still use those are locked out on that date.",
+        "Google Workspace: Security, Authentication, 2-step verification. Check who has enrolled before you pick a date. If you choose a method that leaves out text messages and calls, people who still use those are locked out on that date. If you require security keys, know that Google doesn't offer app passwords to accounts that only use keys, so move any tool that needs one first.",
         "Microsoft 365: Microsoft Entra admin center, Entra ID, Overview, Properties, Manage security defaults. If the page says Conditional Access is in use, stop and ask your IT person.",
-        "Shopify: each person turns it on for their own account. Only Shopify Plus stores can require it for everyone. Then nobody can log in until they've set it up, so warn people first."
+        "Shopify: each person turns it on for their own account. Only Shopify Plus stores can require it for everyone. Then most people can't log in until they've set it up, so warn them first."
       ],
       "careful": "Making 2FA required too early can lock people out, including you. Do it when an admin is at their desk to help. Microsoft's security defaults also block older mail sign-ins (IMAP, POP3 and SMTP), so a store, form, invoicing tool or printer that sends with a mailbox password stops. List and move each of those first. Never remove Conditional Access policies to follow this step.",
       "proof": "A dated list of accounts and people showing it's on. Never save the codes as proof.",
@@ -260,6 +292,10 @@
         {
           "title": "Shopify Plus: requiring secure sign-in",
           "url": "https://help.shopify.com/en/manual/your-account/users/security/advanced-security-features/requiring-secure-sign-in"
+        },
+        {
+          "title": "Google: app passwords",
+          "url": "https://support.google.com/accounts/answer/185833"
         }
       ]
     },
@@ -743,7 +779,7 @@
       ],
       "fix": [
         "Ask for the ownership to be transferred to a business account you control, with 2FA on.",
-        "For a domain, the contact details change too. Your domain company may email you to confirm the change. Sign in to its site yourself and confirm it. Without an answer, it can suspend the domain, and your site and email stop.",
+        "For a domain, the contact details change too. Expect an email with a link to confirm the change. To be sure it's real, sign in to your domain company's site yourself and have it send the email again. Then use the link in the newest one. If you're unsure, ask its support. Do it within a few days, and check that the domain shows as verified. After about 15 days without an answer, many companies suspend the domain, and your site and email stop. Some undo the change after 7 days instead.",
         "Give the agency or freelancer their own limited login.",
         "Check that you can sign in and that everything works before you remove their old access."
       ],
@@ -761,6 +797,14 @@
         {
           "title": "ICANN: rules for domain companies",
           "url": "https://www.icann.org/resources/pages/approved-with-specs-2013-09-17-en"
+        },
+        {
+          "title": "Namecheap: verify a domain",
+          "url": "https://www.namecheap.com/support/knowledgebase/article.aspx/9305/5/whois-verification-process/"
+        },
+        {
+          "title": "Squarespace: verify a domain",
+          "url": "https://support.squarespace.com/hc/en-us/articles/205812218-Verify-your-Squarespace-managed-domain"
         }
       ]
     },
@@ -826,10 +870,10 @@
       ],
       "fix": [
         "Turn on 2FA, the transfer lock and auto-renew.",
-        "Use a contact email that doesn't depend on this domain, and check it often. Your domain company may email you to confirm the change. Sign in to its site yourself and confirm it. Without an answer, it can suspend the domain, and your site and email stop.",
+        "Use a contact email that doesn't depend on this domain, and check it often. Expect an email with a link to confirm the change. To be sure it's real, sign in to your domain company's site yourself and have it send the email again. Then use the link in the newest one. If you're unsure, ask its support. Do it within a few days, and check that the domain shows as verified. After about 15 days without an answer, many companies suspend the domain, and your site and email stop. Some undo the change after 7 days instead.",
         "Keep the saved card up to date, and put the renewal date in two calendars."
       ],
-      "careful": "Don't ignore the email that asks you to confirm new contact details, but don't click its link either. And don't change nameservers or DNS records as part of this. You don't need to, and it can take your site and email offline.",
+      "careful": "Don't ignore the email that asks you to confirm new contact details. Fake ones exist too, so ask for a new one from inside your account. And don't change nameservers or DNS records as part of this. You don't need to, and it can take your site and email offline.",
       "proof": "A dated screenshot showing the lock, auto-renew and expiry date.",
       "sources": [
         {
@@ -843,6 +887,14 @@
         {
           "title": "ICANN: domain renewal",
           "url": "https://www.icann.org/resources/pages/domain-name-renewal-expiration-faqs-2018-12-07-en"
+        },
+        {
+          "title": "Namecheap: verify a domain",
+          "url": "https://www.namecheap.com/support/knowledgebase/article.aspx/9305/5/whois-verification-process/"
+        },
+        {
+          "title": "Squarespace: verify a domain",
+          "url": "https://support.squarespace.com/hc/en-us/articles/205812218-Verify-your-Squarespace-managed-domain"
         }
       ]
     },

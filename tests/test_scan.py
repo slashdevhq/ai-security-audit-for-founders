@@ -103,7 +103,7 @@ class NeverPrintsTheSecret(Folder):
         names = ["pw X.docx", "bank pass X.docx", "Passwort X.pdf", "contraseña X.txt", unicodedata.normalize("NFD", "contraseña X.txt"),
                  "senha X.txt", "mot de passe X.docx", "mot_de_passe_X.txt", "kennwort-X", "login sam X.docx", "password reset X.docx",
                  "password reset X42.docx", "password.X", "passwordX.txt", "API keys X9.txt", "secret X.md", "passwords/X.txt",
-                 "my passwords/bank/X.docx", "pw X/photo.png"]
+                 "my passwords/bank/X.docx", "pw X/photo.png", "credentials X.docx", "wifi X.docx", "Wi-Fi office X.txt", "backup codes X.pdf", "creds/X.txt"]
         for name in names:
             with self.subTest(name):
                 self.assertNotIn(secret, scan.safe_name(name.replace("X", secret).split("/")))
@@ -112,6 +112,17 @@ class NeverPrintsTheSecret(Folder):
         self.assertEqual(code, 1)
         self.assertIn("passwords/[name hidden", output)
         self.assertNotIn(secret, output)
+
+    def test_a_hidden_name_is_only_a_finding_when_it_looks_like_one(self):
+        for name, hidden, reported in (("boarding pass.pdf", True, False), ("pw Harbour.docx", True, False), ("pw Harbour7.docx", True, True),
+                                       ("wifi Harbour!.docx", True, True), ("passwords (1).docx", False, False), ("2024 boarding pass.pdf", True, False)):
+            with self.subTest(name):
+                self.assertEqual(scan.check_name(name), (hidden, reported))
+        self.put("boarding pass.pdf", "x")
+        self.put("ok.txt", "hello")
+        code, output = run(self.root)
+        self.assertEqual(code, 0)
+        self.assertIn("PDF (1): [name hidden", output)
 
     def test_ordinary_names_are_shown(self):
         for name in ("password-reset.html", "resetPassword.ts", "PasswordInput.tsx", "passwords.txt", "login-page.html", "keyboard2.js",

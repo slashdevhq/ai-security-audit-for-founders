@@ -48,7 +48,7 @@ This is for your fixes, not for asking.
 | 34 | [Send sign-in and payout alerts to people who read them](#alerts) | Do this month | yes | yes | yes | yes |
 | | **Questions to answer** | | 31 | 29 | 31 | 33 |
 
-If you run more than one kind, answer the questions for each.
+If you run more than one kind, answer the questions for each, but shared questions only once.
 
 ---
 
@@ -127,15 +127,15 @@ If you run more than one kind, answer the questions for each.
 2. Have each person do the same.
 3. Before you make it required, list everything that sends or reads email with a mailbox password: store apps, website forms, invoicing tools, scanners and printers. Move each one to a newer sign-in or a separate sending service, and send a test.
 4. Only then make it required for everyone, if the service has that setting.
-5. Google Workspace: Security, Authentication, 2-step verification. Check who has enrolled before you pick a date. If you choose a method that leaves out text messages and calls, people who still use those are locked out on that date.
+5. Google Workspace: Security, Authentication, 2-step verification. Check who has enrolled before you pick a date. If you choose a method that leaves out text messages and calls, people who still use those are locked out on that date. If you require security keys, know that Google doesn't offer app passwords to accounts that only use keys, so move any tool that needs one first.
 6. Microsoft 365: Microsoft Entra admin center, Entra ID, Overview, Properties, Manage security defaults. If the page says Conditional Access is in use, stop and ask your IT person.
-7. Shopify: each person turns it on for their own account. Only Shopify Plus stores can require it for everyone. Then nobody can log in until they've set it up, so warn people first.
+7. Shopify: each person turns it on for their own account. Only Shopify Plus stores can require it for everyone. Then most people can't log in until they've set it up, so warn them first.
 
 **Take care:** Making 2FA required too early can lock people out, including you. Do it when an admin is at their desk to help. Microsoft's security defaults also block older mail sign-ins (IMAP, POP3 and SMTP), so a store, form, invoicing tool or printer that sends with a mailbox password stops. List and move each of those first. Never remove Conditional Access policies to follow this step.
 
 **Good proof:** A dated list of accounts and people showing it's on. Never save the codes as proof.
 
-**Sources:** [CISA: Turn on MFA](https://www.cisa.gov/secure-our-world/turn-mfa), [Google Workspace: deploy 2-step verification](https://knowledge.workspace.google.com/admin/security/deploy-2-step-verification), [Microsoft: security defaults](https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults), [Shopify: two-step authentication](https://help.shopify.com/en/manual/your-account/account-security/two-step-authentication), [Shopify Plus: requiring secure sign-in](https://help.shopify.com/en/manual/your-account/users/security/advanced-security-features/requiring-secure-sign-in)
+**Sources:** [CISA: Turn on MFA](https://www.cisa.gov/secure-our-world/turn-mfa), [Google Workspace: deploy 2-step verification](https://knowledge.workspace.google.com/admin/security/deploy-2-step-verification), [Microsoft: security defaults](https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults), [Shopify: two-step authentication](https://help.shopify.com/en/manual/your-account/account-security/two-step-authentication), [Shopify Plus: requiring secure sign-in](https://help.shopify.com/en/manual/your-account/users/security/advanced-security-features/requiring-secure-sign-in), [Google: app passwords](https://support.google.com/accounts/answer/185833)
 
 <a id="twofa-recovery"></a>
 
@@ -478,7 +478,7 @@ If you run more than one kind, answer the questions for each.
 **How to fix, in this order:**
 
 1. Ask for the ownership to be transferred to a business account you control, with 2FA on.
-2. For a domain, the contact details change too. Your domain company may email you to confirm the change. Sign in to its site yourself and confirm it. Without an answer, it can suspend the domain, and your site and email stop.
+2. For a domain, the contact details change too. Expect an email with a link to confirm the change. To be sure it's real, sign in to your domain company's site yourself and have it send the email again. Then use the link in the newest one. If you're unsure, ask its support. Do it within a few days, and check that the domain shows as verified. After about 15 days without an answer, many companies suspend the domain, and your site and email stop. Some undo the change after 7 days instead.
 3. Give the agency or freelancer their own limited login.
 4. Check that you can sign in and that everything works before you remove their old access.
 
@@ -486,7 +486,7 @@ If you run more than one kind, answer the questions for each.
 
 **Good proof:** A dated list that names the owner of each account.
 
-**Sources:** [ICANN: what domain owners need to know](https://www.icann.org/en/blogs/details/do-you-have-a-domain-name-heres-what-you-need-to-know-26-3-2018-en), [ICANN: rules for domain companies](https://www.icann.org/resources/pages/approved-with-specs-2013-09-17-en)
+**Sources:** [ICANN: what domain owners need to know](https://www.icann.org/en/blogs/details/do-you-have-a-domain-name-heres-what-you-need-to-know-26-3-2018-en), [ICANN: rules for domain companies](https://www.icann.org/resources/pages/approved-with-specs-2013-09-17-en), [Namecheap: verify a domain](https://www.namecheap.com/support/knowledgebase/article.aspx/9305/5/whois-verification-process/), [Squarespace: verify a domain](https://support.squarespace.com/hc/en-us/articles/205812218-Verify-your-Squarespace-managed-domain)
 
 <a id="who-has-access"></a>
 
@@ -534,14 +534,14 @@ If you run more than one kind, answer the questions for each.
 **How to fix, in this order:**
 
 1. Turn on 2FA, the transfer lock and auto-renew.
-2. Use a contact email that doesn't depend on this domain, and check it often. Your domain company may email you to confirm the change. Sign in to its site yourself and confirm it. Without an answer, it can suspend the domain, and your site and email stop.
+2. Use a contact email that doesn't depend on this domain, and check it often. Expect an email with a link to confirm the change. To be sure it's real, sign in to your domain company's site yourself and have it send the email again. Then use the link in the newest one. If you're unsure, ask its support. Do it within a few days, and check that the domain shows as verified. After about 15 days without an answer, many companies suspend the domain, and your site and email stop. Some undo the change after 7 days instead.
 3. Keep the saved card up to date, and put the renewal date in two calendars.
 
-**Take care:** Don't ignore the email that asks you to confirm new contact details, but don't click its link either. And don't change nameservers or DNS records as part of this. You don't need to, and it can take your site and email offline.
+**Take care:** Don't ignore the email that asks you to confirm new contact details. Fake ones exist too, so ask for a new one from inside your account. And don't change nameservers or DNS records as part of this. You don't need to, and it can take your site and email offline.
 
 **Good proof:** A dated screenshot showing the lock, auto-renew and expiry date.
 
-**Sources:** [ICANN: what domain owners need to know](https://www.icann.org/en/blogs/details/do-you-have-a-domain-name-heres-what-you-need-to-know-26-3-2018-en), [ICANN: rules for domain companies](https://www.icann.org/resources/pages/approved-with-specs-2013-09-17-en), [ICANN: domain renewal](https://www.icann.org/resources/pages/domain-name-renewal-expiration-faqs-2018-12-07-en)
+**Sources:** [ICANN: what domain owners need to know](https://www.icann.org/en/blogs/details/do-you-have-a-domain-name-heres-what-you-need-to-know-26-3-2018-en), [ICANN: rules for domain companies](https://www.icann.org/resources/pages/approved-with-specs-2013-09-17-en), [ICANN: domain renewal](https://www.icann.org/resources/pages/domain-name-renewal-expiration-faqs-2018-12-07-en), [Namecheap: verify a domain](https://www.namecheap.com/support/knowledgebase/article.aspx/9305/5/whois-verification-process/), [Squarespace: verify a domain](https://support.squarespace.com/hc/en-us/articles/205812218-Verify-your-Squarespace-managed-domain)
 
 ---
 

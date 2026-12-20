@@ -104,8 +104,11 @@ CODE_VALUE = re.compile(r"(?i)[$({\[]|[.~]{0,2}/[^/\s]+/|process\.|import\.meta|
 PASSWORD_COLUMN = re.compile(r"(?i)^(?:login[ _-]?)?(?:passwords?|passwort|passcodes?|passphrase|pass|pwd|pw|passwd|kennwort|contraseña|senha|mot de passe|pin)$")
 
 # File and folder names can hold a secret too, so they are checked before printing.
-# A name with a password word is hidden, unless every other word in it is an ordinary one, as in "password-reset".
-NAME_PASSWORD = re.compile(r"(?i)(?:" + PASSWORDS.replace(" ", r"[\W_]+") + r"|secret(?!ar))(?:s(?![a-z]))?")
+# A name with one of these words is hidden, unless every other word in it is an ordinary one, as in "password-reset".
+# It's only reported as a finding when a word with a digit or symbol follows, so "boarding pass" is hidden but not reported.
+NAME_WORDS = PASSWORDS.replace(" ", r"[\W_]+") + r"|secret(?!ar)|credential|(?<![a-z])creds(?![a-z])|wi-?fi|(?<![a-z])codes(?![a-z])"
+NAME_PASSWORD = re.compile(r"(?i)(?:" + NAME_WORDS + r")(?:s(?![a-z]))?")
+LIKE_A_PASSWORD = re.compile(r"[\d!@#$%^&*?~+=]")
 NAME_KEY = re.compile(r"(?i)(?:(?<![a-z])(?:login|pin|key)|token)s?(?![a-z])[\W_]*(?=.*\d)[^\W_]")  # weaker words need a digit after them
 ORDINARY = set("""a an and api app auth button change changed changes check checker client code component config confirm controller
     create css docs edit email error expired field for forgot form generator guide hash hashed hasher hashing help helper helpers hide
@@ -115,7 +118,7 @@ ORDINARY = set("""a an and api app auth button change changed changes check chec
 TEXT_TYPES = set(""".txt .md .log .text .csv .tsv .json .js .mjs .ts .jsx .tsx .vue .svelte .py .php .rb .go .rs .java .cs .swift .kt .sh
     .html .htm .css .scss .liquid .xml .yml .yaml .toml .ini .conf .cfg .env .sql .eml .rtf .bak .lock""".split())
 # A folder named after passwords often has one in each file name, so those names are all hidden.
-FOLDER_PASSWORD = re.compile(r"(?i)^(?:.*[\W_])?(?:" + PASSWORDS + r"|secret)s?(?:[\W_].*)?$")
+FOLDER_PASSWORD = re.compile(r"(?i)^(?:.*[\W_])?(?:" + NAME_WORDS + r")s?(?:[\W_].*)?$")
 NAME_RANDOM = re.compile(r"(?=[\w+=-]*\d)(?=[\w+=-]*[a-z])(?=[\w+=-]*[A-Z])[\w+=-]{20,}|[0-9a-fA-F]{32,}")
 
 
@@ -292,7 +295,7 @@ def scan(root):
         if ext in (".csv", ".tsv") and password_column(text):
             findings.append(Finding("likely", parts, 1, "Table with a password column. It may be a password manager export"))
     findings += [Finding("maybe", parts, 0, "The name of this file or folder may hold a secret. Open the folder it's in to see it")
-                 for parts in names_seen if name_has_secret(parts[-1])]
+                 for parts in names_seen if check_name(parts[-1])[1]]
     return count, findings, skipped
 
 
@@ -303,25 +306,28 @@ def unusual_words(text):
     return sum(word.lower() not in ORDINARY for word in re.findall(r"[A-Z]?[^\W\d_A-Z]+|[A-Z]+|\d+", text))
 
 
-def name_has_secret(name):
+def check_name(name):
+    """Returns (hide it, report it) for one file or folder name."""
     name = unicodedata.normalize("NFC", name)  # a Mac can save "ñ" as two characters
     stem, ext = os.path.splitext(name)
     if ext.lower() not in TEXT_TYPES | set(UNREADABLE) | set(VAULTS):
         stem = name  # what follows the dot may be part of a password
     if any(pattern.search(name) for _, pattern in KNOWN) or NAME_KEY.search(stem):
-        return True
-    rest = NAME_PASSWORD.sub(" ", stem)
-    if rest != stem and unusual_words(rest):
-        return True
+        return True, True
+    stem = re.sub(r" \(\d{1,2}\)$", "", stem)  # a second download, such as "passwords (1)"
+    word = NAME_PASSWORD.search(stem)
+    if word and LIKE_A_PASSWORD.search(stem, word.end()):
+        return True, True
     after_login = re.split(r"(?i)(?<![a-z])logins?(?![a-z])", stem, maxsplit=1)[1:]
-    return bool(after_login) and unusual_words(after_login[0]) >= 2  # such as "login sam ..."
+    hide = word and unusual_words(NAME_PASSWORD.sub(" ", stem)) or after_login and unusual_words(after_login[0]) >= 2
+    return bool(hide or NAME_RANDOM.search(name)), False
 
 
 def safe_name(parts):
     """A path to print. A name that looks like it holds a secret is replaced, not shortened. It can't catch every one."""
     clean, private = [], False
     for part in parts:
-        hide = private or name_has_secret(part) or NAME_RANDOM.search(part)
+        hide = private or check_name(part)[0]
         clean.append("[name hidden, it may hold a secret]" if hide else part)
         private = private or bool(FOLDER_PASSWORD.match(unicodedata.normalize("NFC", part)))
     return "".join(c if c.isprintable() else "?" for c in "/".join(clean)) or "the folder itself"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write CHECKLIST.md, audit.html, the two lists in README.md and the first hour in templates/bad-day-plan.md from data/questions.json.
+"""Write CHECKLIST.md, audit.html, three lists in README.md and the first hour in templates/bad-day-plan.md from data/questions.json.
 
     python3 build.py           write the files
     python3 build.py --check   change nothing, and fail if a file is out of date
@@ -44,7 +44,7 @@ def checklist(data):
         marks = " | ".join("yes" if t in q["applies"] else "" for t in types)
         out.append(f"| {q['rank']} | [{q['action']}](#{q['id']}) | {data['priorities'][q['priority']]['name']} | {marks} |")
     counts = " | ".join(str(sum(t in q["applies"] for q in data["questions"])) for t in types)
-    out += [f"| | **Questions to answer** | | {counts} |", "", "If you run more than one kind, answer the questions for each.", ""]
+    out += [f"| | **Questions to answer** | | {counts} |", "", "If you run more than one kind, answer the questions for each, but shared questions only once.", ""]
     for area in areas:
         out += ["---", "", f"## {area['name']}", ""]
         for q in (q for q in data["questions"] if q["area"] == area["id"]):
@@ -97,12 +97,18 @@ def readme(data):
         counts = [str(sum(t in q["applies"] and q["area"] in ids for q in questions)) for t in types]
         matrix.append(f"| {name} | " + " | ".join(c if c != "0" else "none" for c in counts) + " |")
     text = (HERE / "README.md").read_text(encoding="utf-8")
+    text = fill(text, "first hour", first_hour(data, links=True))
     return fill(fill(text, "today", "\n".join(today)), "matrix", "\n".join(matrix))
 
 
+def first_hour(data, links=False):
+    def more(step):
+        return " (" + ", ".join(f"[{s['title']}]({s['url']})" for s in step["sources"]) + ")" if links and "sources" in step else ""
+    return "\n".join(f"{n}. **{s['title']}** {s['text']}{more(s)}" for n, s in enumerate(data["firstHour"], 1))
+
+
 def bad_day_plan(data):
-    steps = "\n".join(f"{n}. **{s['title']}** {s['text']}" for n, s in enumerate(data["firstHour"], 1))
-    return fill((HERE / "templates/bad-day-plan.md").read_text(encoding="utf-8"), "first hour", steps)
+    return fill((HERE / "templates/bad-day-plan.md").read_text(encoding="utf-8"), "first hour", first_hour(data))
 
 
 FILES = {"CHECKLIST.md": checklist, "audit.html": page, "README.md": readme, "templates/bad-day-plan.md": bad_day_plan}

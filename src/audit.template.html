@@ -198,7 +198,7 @@ function showList() {
   place.append(el("p", { class: "small soft" }, "This list only shows what you told it. It isn't a test of your systems and doesn't prove that you're secure. General information, not legal advice. Questions last checked " + data.checked + "."));
 }
 
-document.getElementById("first-hour").append(...data.firstHour.map((step) => el("li", null, el("strong", null, step.title), " " + step.text)));
+document.getElementById("first-hour").append(...data.firstHour.map((step) => el("li", null, el("strong", null, step.title), " " + step.text, step.sources ? links(step) : "")));
 showTypes();
 showQuestions();
 showList();
